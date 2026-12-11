@@ -545,6 +545,7 @@
       .contact div {
         font-family: var(--mono);
         font-weight: 500;
+        overflow-wrap: anywhere;
       }
       footer {
         border-top: 1px solid var(--line);
@@ -878,7 +879,11 @@
         <section id="contact">
           <h2>Contact</h2>
           <div class="contact">
-            <a href="mailto:mr.db.cse@gmail.com"
+            <a
+              id="mail"
+              href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=mr.db.cse@gmail.com"
+              target="_blank"
+              rel="noopener"
               ><svg
                 viewBox="0 0 24 24"
                 fill="none"
@@ -891,9 +896,7 @@
                 <rect x="3" y="5" width="18" height="14" rx="2" />
                 <path d="m3 7 9 6 9-6" />
               </svg>
-              <div>
-                Email
-              </div></a
+              <div aria-live="polite">Email</div></a
             >
             <a
               href="https://www.linkedin.com/in/debjyoti-banerjee-cse"
@@ -1133,6 +1136,15 @@ ${node(20, 140, 140, "Keyword", "BM25 · OpenSearch")}${node(180, 140, 140, "Sem
 ${node(160, 236, 180, "Fuse + rerank", "top-k evidence")}
 ${node(130, 314, 240, "Answer", "cited · verified · guarded", 1)}`;
 
+        // also copy the address, for visitors who don't use Gmail
+        const mail = document.getElementById("mail");
+        mail.addEventListener("click", () => {
+          const addr = new URL(mail.href).searchParams.get("to");
+          navigator.clipboard?.writeText(addr).then(() => {
+            mail.lastElementChild.textContent = `Copied ${addr}`;
+            setTimeout(() => (mail.lastElementChild.textContent = "Email"), 3000);
+          }, () => {});
+        });
         const root = document.documentElement;
         document.getElementById("theme").addEventListener("click", () => {
           const dark = root.dataset.theme
