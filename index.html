@@ -14,7 +14,7 @@
     />
     <meta
       name="claude:search"
-      content="A minimal, editorial portfolio website for a Generative AI tech lead. Visitors read a summary, areas of expertise, skills, a career timeline, AI compliance platform and legal AI platform case studies and contact links. Single narrow column, monospace headings, light and dark themes with a toggle. Also called a developer portfolio, personal homepage or online resume."
+      content="A minimal, editorial portfolio website for a Generative AI tech lead. Visitors read a summary, areas of expertise, skills, a career timeline, AI compliance platform and legal AI platform case studies and contact links. Sticky header, two-column hero with an animated pipeline diagram, numbered sections with card layouts, light and dark themes with a toggle. Also called a developer portfolio, personal homepage or online resume."
     />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link
@@ -28,44 +28,50 @@
       } catch (e) {}
     </script>
     <style>
-      /* VOICE: calm developer notebook; outcome-led copy, every claim traceable to the resume.
-   IDEA: a personal notes site — one narrow column, read top to bottom like a well-kept README.
-   PICTURE: line-drawn retrieval pipeline in mono labels, signal travelling through.
-   COLOUR and TYPE: #fafafa / #1a1a1a with one blue accent #1d5fd6 (night: #1b1b1b / #d9d9d9 / #7aabff); Geist Mono headings + Geist text.
-   LAYOUT: 48rem column, header nav, sections split by dashed rules, footer repeats nav. */
+      /* VOICE: calm, senior engineer; outcome-led copy, every claim traceable to the resume.
+   IDEA: a product-grade personal site — numbered sections with a sticky label rail, content in quiet cards.
+   PICTURE: line-drawn retrieval pipeline on a dot grid, signal travelling through.
+   COLOUR and TYPE: near-white #fbfbfc / ink #0e1116 with one blue accent #2f5bea (night: #0a0c10 / #e6e8ec / #86a2ff); Geist text and headings, Geist Mono for labels.
+   LAYOUT: 72rem container, sticky blurred header, two-column hero, 240px section rail + content on desktop. */
       :root {
-        --bg: #fafafa;
-        --fg: #1a1a1a;
-        --acc: #1d5fd6;
+        --bg: #fbfbfc;
+        --fg: #0e1116;
+        --acc: #2f5bea;
         --acc-fg: #fff;
-        --line: #e3e3e3;
-        --muted: #ededed;
-        --mfg: #6e6e6e;
+        --line: #e4e6eb;
+        --muted: #f1f2f5;
+        --mfg: #5d6472;
         --card: #fff;
+        --soft: color-mix(in srgb, var(--acc) 10%, transparent);
+        --shadow:
+          0 1px 2px rgb(16 24 40 / 0.04), 0 10px 30px -14px rgb(16 24 40 / 0.14);
+        --sans: "Geist", system-ui, sans-serif;
         --mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
         color-scheme: light;
       }
       :root[data-theme="dark"] {
-        --bg: #1b1b1b;
-        --fg: #d9d9d9;
-        --acc: #7aabff;
-        --acc-fg: #1b1b1b;
-        --line: #333;
-        --muted: #2a2a2a;
-        --mfg: #969696;
-        --card: #202020;
+        --bg: #0a0c10;
+        --fg: #e6e8ec;
+        --acc: #86a2ff;
+        --acc-fg: #0a0c10;
+        --line: #232833;
+        --muted: #161a22;
+        --mfg: #98a0ae;
+        --card: #11141a;
+        --shadow: 0 12px 32px -16px rgb(0 0 0 / 0.7);
         color-scheme: dark;
       }
       @media (prefers-color-scheme: dark) {
         :root:not([data-theme="light"]) {
-          --bg: #1b1b1b;
-          --fg: #d9d9d9;
-          --acc: #7aabff;
-          --acc-fg: #1b1b1b;
-          --line: #333;
-          --muted: #2a2a2a;
-          --mfg: #969696;
-          --card: #202020;
+          --bg: #0a0c10;
+          --fg: #e6e8ec;
+          --acc: #86a2ff;
+          --acc-fg: #0a0c10;
+          --line: #232833;
+          --muted: #161a22;
+          --mfg: #98a0ae;
+          --card: #11141a;
+          --shadow: 0 12px 32px -16px rgb(0 0 0 / 0.7);
           color-scheme: dark;
         }
       }
@@ -75,94 +81,130 @@
       }
       html {
         scroll-behavior: smooth;
-        scroll-padding-top: 24px;
+        scroll-padding-top: 88px;
       }
       body {
         margin: 0;
-        background: var(--bg);
+        background:
+          radial-gradient(1100px 560px at 85% -8%, var(--soft), transparent 65%)
+            no-repeat,
+          var(--bg);
         color: var(--fg);
-        font:
-          16.5px/1.75 "Geist",
-          system-ui,
-          sans-serif;
+        font: 16px/1.7 var(--sans);
         overflow-x: clip;
         -webkit-font-smoothing: antialiased;
       }
       a {
         color: var(--acc);
         font-weight: 500;
-        text-decoration: underline dashed;
-        text-underline-offset: 4px;
+        text-decoration: none;
       }
       a:hover {
-        text-decoration-style: solid;
+        text-decoration: underline;
+        text-underline-offset: 3px;
       }
       :focus-visible {
-        outline: 2px dashed var(--acc);
+        outline: 2px solid var(--acc);
         outline-offset: 3px;
-        border-radius: 4px;
+        border-radius: 6px;
       }
       .app {
-        max-width: 48rem;
+        max-width: 72rem;
         margin: 0 auto;
-        padding: 0 20px;
+        padding: 0 24px;
       }
       .skip {
         position: absolute;
         left: -999px;
+        z-index: 30;
+        background: var(--card);
+        padding: 8px 12px;
       }
       .skip:focus {
         left: 16px;
         top: 12px;
       }
+
+      /* header */
       header.top {
+        position: sticky;
+        top: 0;
+        z-index: 20;
+        background: color-mix(in srgb, var(--bg) 80%, transparent);
+        backdrop-filter: saturate(1.4) blur(14px);
+        -webkit-backdrop-filter: saturate(1.4) blur(14px);
+        border-bottom: 1px solid var(--line);
+      }
+      header.top .app {
         display: flex;
         flex-wrap: wrap;
         align-items: center;
-        gap: 6px 22px;
-        padding: 28px 0 22px;
-        border-bottom: 1px solid var(--line);
+        gap: 6px 24px;
+        min-height: 64px;
       }
-      header.top .me {
-        font-family: var(--mono);
-        font-weight: 600;
-        font-size: 19px;
-        color: var(--fg);
-        text-decoration: none;
+      .me {
+        display: flex;
+        align-items: center;
+        gap: 10px;
         margin-right: auto;
+        font-weight: 600;
+        font-size: 15.5px;
+        letter-spacing: -0.01em;
+        color: var(--fg);
+      }
+      .me:hover {
+        text-decoration: none;
+      }
+      .mark {
+        display: grid;
+        place-items: center;
+        width: 30px;
+        height: 30px;
+        border-radius: 8px;
+        background: var(--fg);
+        color: var(--bg);
+        font: 600 12px var(--mono);
       }
       header.top nav {
         display: flex;
         flex-wrap: wrap;
-        gap: 4px 20px;
         align-items: center;
+        gap: 2px 4px;
       }
-      header.top nav a,
-      footer nav a {
-        font-family: var(--mono);
-        font-size: 15px;
-        font-weight: 500;
+      header.top nav a {
+        font-size: 14.5px;
+        color: var(--mfg);
+        padding: 6px 10px;
+        border-radius: 8px;
+      }
+      header.top nav a:hover {
         color: var(--fg);
+        background: var(--muted);
         text-decoration: none;
-        padding: 8px 0;
       }
-      header.top nav a:hover,
-      footer nav a:hover {
-        color: var(--acc);
+      header.top nav a.nav-cta {
+        color: var(--bg);
+        background: var(--fg);
+        margin-left: 6px;
+      }
+      header.top nav a.nav-cta:hover {
+        opacity: 0.88;
       }
       #theme {
-        width: 40px;
-        height: 40px;
+        width: 36px;
+        height: 36px;
         display: grid;
         place-items: center;
         background: none;
-        border: 0;
-        border-radius: 6px;
-        color: var(--fg);
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        color: var(--mfg);
         cursor: pointer;
+        margin-left: 6px;
       }
       #theme:hover {
-        color: var(--acc);
+        color: var(--fg);
+        background: var(--muted);
       }
       #theme .sun {
         display: none;
@@ -181,88 +223,153 @@
           display: none;
         }
       }
-      section {
-        padding: 48px 0;
-        border-bottom: 1px dashed var(--line);
-      }
-      section:last-of-type {
-        border-bottom: 0;
-      }
-      .id {
-        display: flex;
-        align-items: center;
-        gap: 18px;
-        margin-bottom: 26px;
-      }
-      .id .meta {
-        margin: 0;
-        line-height: 1.6;
-      }
-      .id .who {
-        color: var(--fg);
-        font-weight: 600;
-        font-size: 16px;
-      }
-      .avatar {
-        width: 96px;
-        height: 96px;
-        flex: none;
-        border-radius: 50%;
-        object-fit: cover;
-        border: 1px solid var(--line);
-        background: var(--muted);
-      }
-      .meta {
-        font-family: var(--mono);
-        font-size: 14px;
-        color: var(--mfg);
-        margin: 0 0 14px;
-      }
+
+      /* type */
       h1,
       h2,
       h3 {
-        font-family: var(--mono);
         color: var(--fg);
         text-wrap: balance;
+        margin: 0;
       }
       h1 {
-        font-size: clamp(30px, 5vw, 40px);
-        line-height: 1.2;
+        font-size: clamp(38px, 5.4vw, 60px);
+        line-height: 1.04;
         font-weight: 600;
-        letter-spacing: -0.02em;
-        margin: 0 0 20px;
+        letter-spacing: -0.04em;
+        margin: 0 0 22px;
+      }
+      h1 .dim {
+        display: block;
+        color: var(--mfg);
       }
       h2 {
-        font-size: 24px;
-        line-height: 1.3;
+        font-size: clamp(26px, 3vw, 32px);
+        line-height: 1.15;
         font-weight: 600;
-        margin: 0 0 10px;
+        letter-spacing: -0.03em;
       }
       h3 {
         font-size: 17px;
         line-height: 1.4;
         font-weight: 600;
-        margin: 0;
+        letter-spacing: -0.01em;
       }
-      .lead {
-        font-size: 19px;
-        line-height: 1.65;
-        margin: 0 0 26px;
-      }
-      .lead strong {
-        font-weight: 600;
+      .meta {
+        font-family: var(--mono);
+        font-size: 13px;
+        color: var(--mfg);
+        margin: 0 0 12px;
       }
       .sub {
         color: var(--mfg);
         margin: 0 0 28px;
       }
+
+      /* hero */
+      .hero {
+        display: grid;
+        gap: 56px;
+        align-items: center;
+        padding: 88px 0 96px;
+      }
+      .id {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        margin-bottom: 28px;
+      }
+      .id .meta {
+        margin: 0;
+        line-height: 1.5;
+      }
+      .id .who {
+        font-family: var(--sans);
+        color: var(--fg);
+        font-weight: 600;
+        font-size: 15px;
+      }
+      .avatar {
+        width: 52px;
+        height: 52px;
+        flex: none;
+        border-radius: 50%;
+        object-fit: cover;
+        background: var(--muted);
+        box-shadow:
+          0 0 0 2px var(--bg),
+          0 0 0 3px var(--line);
+      }
+      .lead {
+        font-size: 18.5px;
+        line-height: 1.65;
+        color: var(--mfg);
+        max-width: 36rem;
+        margin: 0;
+      }
+      .cta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-top: 32px;
+      }
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        height: 44px;
+        padding: 0 20px;
+        border-radius: 10px;
+        font-size: 15px;
+        border: 1px solid var(--line);
+        background: var(--card);
+        color: var(--fg);
+        transition:
+          transform 0.15s,
+          box-shadow 0.15s;
+      }
+      .btn:hover {
+        text-decoration: none;
+        transform: translateY(-1px);
+        box-shadow: var(--shadow);
+      }
+      .btn.pri {
+        background: var(--fg);
+        border-color: var(--fg);
+        color: var(--bg);
+      }
+      .facts {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 16px;
+        margin-top: 44px;
+        padding-top: 24px;
+        border-top: 1px solid var(--line);
+      }
+      .facts strong {
+        display: block;
+        font-size: 28px;
+        font-weight: 600;
+        letter-spacing: -0.03em;
+        line-height: 1.15;
+      }
+      .facts span {
+        display: block;
+        font-size: 13.5px;
+        color: var(--mfg);
+        line-height: 1.4;
+        margin-top: 4px;
+      }
       .fig {
         position: relative;
         aspect-ratio: 1.25;
-        margin: 36px 0 0;
         border: 1px solid var(--line);
-        border-radius: 6px;
-        background: var(--card);
+        border-radius: 20px;
+        background:
+          radial-gradient(circle at 1px 1px, var(--line) 1px, transparent 0) 0
+            0 / 18px 18px,
+          var(--card);
+        box-shadow: var(--shadow);
       }
       .fig svg {
         position: absolute;
@@ -272,127 +379,274 @@
       }
       .figcap {
         font-family: var(--mono);
-        font-size: 13px;
+        font-size: 12.5px;
         color: var(--mfg);
-        margin: 10px 0 0;
+        margin: 14px 0 0;
         text-align: center;
       }
-      .facts {
-        display: grid;
-        grid-template-columns: repeat(4, minmax(0, 1fr));
-        border: 1px solid var(--line);
-        border-radius: 6px;
-        margin-top: 28px;
-        background: var(--card);
+      .pulse {
+        animation:
+          travel 3.6s linear infinite,
+          fade 0.6s 1.3s both;
       }
-      .facts div {
-        padding: 16px 18px;
-        border-left: 1px dashed var(--line);
+      @keyframes travel {
+        from {
+          stroke-dashoffset: 120;
+        }
+        to {
+          stroke-dashoffset: 0;
+        }
       }
-      .facts div:first-child {
-        border-left: 0;
+
+      /* motion: hero entrance, diagram build-up, scroll reveal */
+      .hero > div:first-child > *,
+      .hero > div:last-child {
+        animation: rise 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both;
       }
-      .facts strong {
+      .hero > div:first-child > :nth-child(2) {
+        animation-delay: 0.08s;
+      }
+      .hero > div:first-child > :nth-child(3) {
+        animation-delay: 0.16s;
+      }
+      .hero > div:first-child > :nth-child(4) {
+        animation-delay: 0.24s;
+      }
+      .hero > div:first-child > :nth-child(5) {
+        animation-delay: 0.32s;
+      }
+      .hero > div:last-child {
+        animation-delay: 0.2s;
+      }
+      #pipe g {
+        transform-box: fill-box;
+        transform-origin: center;
+        animation: pop 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+      }
+      #pipe g:nth-of-type(1) {
+        animation-delay: 0.45s;
+      }
+      #pipe g:nth-of-type(2) {
+        animation-delay: 0.6s;
+      }
+      #pipe g:nth-of-type(3) {
+        animation-delay: 0.68s;
+      }
+      #pipe g:nth-of-type(4) {
+        animation-delay: 0.76s;
+      }
+      #pipe g:nth-of-type(5) {
+        animation-delay: 0.92s;
+      }
+      #pipe g:nth-of-type(6) {
+        animation-delay: 1.08s;
+      }
+      #pipe g:nth-of-type(6) rect {
+        animation: glow 2.8s 1.8s ease-in-out infinite;
+      }
+      @keyframes rise {
+        from {
+          opacity: 0;
+          transform: translateY(16px);
+        }
+      }
+      @keyframes pop {
+        from {
+          opacity: 0;
+          transform: scale(0.92);
+        }
+      }
+      @keyframes fade {
+        from {
+          opacity: 0;
+        }
+      }
+      @keyframes glow {
+        50% {
+          filter: drop-shadow(
+            0 0 8px color-mix(in srgb, var(--acc) 55%, transparent)
+          );
+        }
+      }
+      /* .rv is added by JS only, so content stays visible without it */
+      .rv {
+        opacity: 0;
+        transform: translateY(18px);
+        transition:
+          opacity 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) var(--d, 0s),
+          transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) var(--d, 0s);
+      }
+      .rv.in {
+        opacity: 1;
+        transform: none;
+      }
+
+      /* sections: numbered label rail + content */
+      main {
+        counter-reset: sec;
+      }
+      .sec {
+        padding: 88px 0;
+        border-top: 1px solid var(--line);
+        counter-increment: sec;
+      }
+      .sh {
+        margin-bottom: 36px;
+      }
+      .sh::before {
+        content: counter(sec, decimal-leading-zero);
         display: block;
-        font-family: var(--mono);
-        font-size: 26px;
-        font-weight: 600;
-        line-height: 1.2;
+        font: 500 13px var(--mono);
         color: var(--acc);
+        margin-bottom: 12px;
       }
-      .facts span {
-        font-size: 14px;
+      .sh p {
         color: var(--mfg);
-        line-height: 1.4;
-        display: block;
+        font-size: 15px;
+        margin: 10px 0 0;
       }
+
+      /* expertise cards */
       .list {
         list-style: none;
         margin: 0;
         padding: 0;
+        display: grid;
+        gap: 16px;
       }
       .list > li {
-        padding: 18px 0;
-        border-top: 1px dashed var(--line);
-        display: grid;
-        grid-template-columns: 28px minmax(0, 1fr);
-        gap: 4px 14px;
+        padding: 24px;
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        background: var(--card);
+        transition:
+          transform 0.2s,
+          box-shadow 0.2s,
+          border-color 0.2s;
       }
-      .list > li:first-child {
-        border-top: 0;
-        padding-top: 4px;
+      .list > li:hover {
+        transform: translateY(-2px);
+        box-shadow: var(--shadow);
+        border-color: color-mix(in srgb, var(--acc) 35%, var(--line));
       }
       .list svg {
-        margin-top: 2px;
+        display: block;
+        width: 42px;
+        height: 42px;
+        padding: 10px;
+        margin-bottom: 18px;
+        border-radius: 11px;
+        background: var(--soft);
         color: var(--acc);
       }
       .list p {
-        margin: 4px 0 0;
+        margin: 6px 0 0;
         color: var(--mfg);
+        font-size: 15px;
+        line-height: 1.6;
       }
-      .skills {
+
+      /* skills */
+      .skills > div {
         display: grid;
-        gap: 18px;
+        grid-template-columns: minmax(0, 200px) minmax(0, 1fr);
+        gap: 8px 24px;
+        padding: 18px 0;
+        border-top: 1px solid var(--line);
       }
-      .skills div {
-        display: grid;
-        grid-template-columns: minmax(0, 210px) minmax(0, 1fr);
-        gap: 6px 18px;
+      .skills > div:first-child {
+        border-top: 0;
+        padding-top: 0;
       }
       .skills h3 {
         font-size: 15px;
-        color: var(--mfg);
-        font-weight: 500;
-        padding-top: 3px;
+        padding-top: 4px;
       }
       .tags {
         display: flex;
         flex-wrap: wrap;
-        gap: 6px;
+        gap: 8px;
         margin: 0;
         padding: 0;
         list-style: none;
       }
       .tags li {
         font-family: var(--mono);
-        font-size: 13.5px;
-        padding: 2px 9px;
-        background: var(--muted);
-        border-radius: 4px;
+        font-size: 12.5px;
+        line-height: 1.5;
+        padding: 4px 11px;
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        background: var(--card);
+        color: var(--fg);
       }
+
+      /* experience timeline */
       .jobs {
         list-style: none;
         margin: 0;
         padding: 0;
       }
       .jobs > li {
-        padding: 22px 0;
-        border-top: 1px dashed var(--line);
+        position: relative;
+        padding: 0 0 44px 36px;
       }
-      .jobs > li:first-child {
-        border-top: 0;
-        padding-top: 4px;
+      .jobs > li:last-child {
+        padding-bottom: 0;
+      }
+      .jobs > li::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        top: 7px;
+        width: 11px;
+        height: 11px;
+        border-radius: 50%;
+        background: var(--bg);
+        border: 2px solid var(--mfg);
+      }
+      .jobs > li:first-child::before {
+        background: var(--acc);
+        border-color: var(--acc);
+        box-shadow: 0 0 0 5px var(--soft);
+      }
+      .jobs > li::after {
+        content: "";
+        position: absolute;
+        left: 5px;
+        top: 26px;
+        bottom: 6px;
+        width: 1px;
+        background: var(--line);
+      }
+      .jobs > li:last-child::after {
+        display: none;
+      }
+      .jobs h3 {
+        font-size: 18.5px;
       }
       .jobs .meta {
-        margin: 4px 0 8px;
+        margin: 4px 0 10px;
       }
       .jobs .now {
         display: inline-block;
-        margin-left: 8px;
-        font-size: 12px;
-        padding: 1px 7px;
-        border-radius: 4px;
-        background: var(--acc);
-        color: var(--acc-fg);
-        vertical-align: 2px;
+        margin-left: 10px;
+        font: 500 11.5px var(--mono);
+        padding: 2px 9px;
+        border-radius: 999px;
+        background: var(--soft);
+        color: var(--acc);
+        vertical-align: 3px;
       }
       .jobs p.s {
-        margin: 0 0 6px;
+        margin: 0 0 8px;
       }
       .jobs ul {
+        list-style: disc;
         margin: 0;
-        padding-left: 20px;
+        padding-left: 18px;
         color: var(--mfg);
+        font-size: 15px;
       }
       .jobs ul li {
         margin-bottom: 4px;
@@ -400,21 +654,88 @@
       .jobs ul li::marker {
         color: var(--acc);
       }
-      .flow {
-        margin: 0 0 24px;
+
+      /* case studies */
+      .case {
+        border: 1px solid var(--line);
+        border-radius: 20px;
+        background: var(--card);
+        padding: clamp(22px, 4vw, 40px);
+        box-shadow: var(--shadow);
+      }
+      .case + .case {
+        margin-top: 24px;
+      }
+      .case > .meta {
+        display: inline-block;
+        padding: 3px 10px;
+        border-radius: 999px;
+        background: var(--soft);
+        color: var(--acc);
+        font-size: 12px;
+        margin-bottom: 16px;
+      }
+      .case h3 {
+        font-size: clamp(22px, 2.6vw, 27px);
+        letter-spacing: -0.025em;
+        line-height: 1.2;
+        margin: 0 0 14px;
+      }
+      blockquote {
+        margin: 0 0 32px;
+        padding: 0 0 0 18px;
+        border-left: 2px solid var(--acc);
+        color: var(--mfg);
+        font-size: 17px;
+        line-height: 1.7;
+      }
+      .feat {
+        list-style: none;
+        counter-reset: f;
+        margin: 0 0 28px;
+        padding: 0;
+        display: grid;
+        gap: 12px;
+      }
+      .feat li {
+        counter-increment: f;
         padding: 18px 20px;
         border: 1px solid var(--line);
-        border-radius: 6px;
-        background: var(--card);
+        border-radius: 14px;
+        background: var(--bg);
+      }
+      .feat li::before {
+        content: counter(f, decimal-leading-zero);
+        display: block;
+        font: 500 12px var(--mono);
+        color: var(--acc);
+        margin-bottom: 8px;
+      }
+      .feat b {
+        display: block;
+        font-weight: 600;
+        margin-bottom: 4px;
+      }
+      .feat span {
+        color: var(--mfg);
+        font-size: 14.5px;
+        line-height: 1.6;
+      }
+      .flow {
+        margin: 0 0 28px;
+        padding: 24px;
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        background: var(--bg);
       }
       .flow > ol {
         list-style: none;
-        margin: 12px 0 0;
+        margin: 18px 0 0;
         padding: 0;
       }
       .flow > ol > li {
         position: relative;
-        padding: 0 0 16px 22px;
+        padding: 0 0 20px 24px;
         border-left: 1px solid var(--line);
         margin-left: 5px;
       }
@@ -427,35 +748,36 @@
         position: absolute;
         left: -6px;
         top: 6px;
-        width: 9px;
-        height: 9px;
+        width: 11px;
+        height: 11px;
         border-radius: 50%;
-        background: var(--card);
-        border: 1px solid var(--acc);
+        background: var(--bg);
+        border: 2px solid var(--acc);
       }
       .flow > ol > li.end::before {
         background: var(--acc);
       }
       .flow b {
-        font-family: var(--mono);
-        font-weight: 500;
+        font-weight: 600;
       }
       .flow .who {
         font-family: var(--mono);
-        font-size: 12px;
-        padding: 0 6px;
-        margin-left: 6px;
+        font-size: 11.5px;
+        padding: 1px 8px;
+        margin-left: 8px;
         border: 1px solid var(--line);
-        border-radius: 4px;
+        border-radius: 999px;
         color: var(--mfg);
+        vertical-align: 1px;
       }
       .flow p {
-        margin: 2px 0 0;
+        margin: 4px 0 0;
         color: var(--mfg);
+        font-size: 15px;
       }
       .flow ul {
-        margin: 6px 0 0;
-        padding: 6px 0 6px 12px;
+        margin: 8px 0 0;
+        padding: 6px 0 6px 14px;
         list-style: none;
         border-left: 2px dashed var(--line);
         font-size: 14px;
@@ -466,128 +788,146 @@
         font-family: var(--mono);
         color: var(--acc);
       }
-      .feat {
-        margin: 0 0 24px;
-        padding-left: 22px;
-      }
-      .feat li {
-        margin-bottom: 12px;
-      }
-      .feat li::marker {
-        font-family: var(--mono);
-        color: var(--acc);
-      }
-      .feat b {
-        font-weight: 600;
-      }
-      .feat span {
-        color: var(--mfg);
-      }
-      blockquote {
-        margin: 0 0 24px;
-        padding: 4px 0 4px 18px;
-        border-left: 4px solid var(--line);
-        color: var(--mfg);
-        font-size: 17.5px;
-      }
-      .case {
-        padding: 24px 0 28px;
-      }
-      .case + .case {
-        border-top: 1px dashed var(--line);
-      }
-      .case h3 {
-        font-size: 21px;
-        margin: 0 0 14px;
-      }
       .edu {
-        margin-top: 28px;
-        padding: 16px 18px;
-        border: 1px dashed var(--line);
-        border-radius: 6px;
+        margin-top: 24px;
+        padding: 20px 24px;
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        background: var(--card);
         color: var(--mfg);
       }
       .edu b {
         color: var(--fg);
-        font-family: var(--mono);
         font-weight: 600;
       }
+
+      /* contact */
       .contact {
         display: grid;
         grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-        gap: 12px;
+        gap: 16px;
       }
       .contact a {
         display: grid;
         grid-template-columns: auto minmax(0, 1fr) auto;
         align-items: center;
-        gap: 14px;
-        text-decoration: none;
+        gap: 16px;
         color: var(--fg);
         border: 1px solid var(--line);
-        border-radius: 6px;
-        padding: 16px 18px;
+        border-radius: 16px;
+        padding: 20px 22px;
         background: var(--card);
-        transition: border-color 0.15s;
+        transition:
+          transform 0.2s,
+          box-shadow 0.2s,
+          border-color 0.2s;
+      }
+      .contact a::after {
+        content: "↗";
+        font-family: var(--mono);
+        color: var(--mfg);
       }
       .contact a:hover,
       .contact a:focus-visible {
-        border-color: var(--acc);
+        text-decoration: none;
+        transform: translateY(-2px);
+        box-shadow: var(--shadow);
+        border-color: color-mix(in srgb, var(--acc) 40%, var(--line));
       }
       .contact svg {
-        width: 40px;
-        height: 40px;
-        padding: 9px;
-        border-radius: 6px;
-        background: var(--muted);
+        width: 44px;
+        height: 44px;
+        padding: 11px;
+        border-radius: 12px;
+        background: var(--soft);
         color: var(--acc);
       }
       .contact div {
-        font-family: var(--mono);
-        font-weight: 500;
+        font-weight: 600;
         overflow-wrap: anywhere;
       }
+
+      /* footer */
       footer {
         border-top: 1px solid var(--line);
-        padding: 22px 0 40px;
+      }
+      footer .app {
         display: flex;
         flex-wrap: wrap;
         justify-content: space-between;
         gap: 8px 20px;
+        padding-top: 28px;
+        padding-bottom: 40px;
         font-size: 14px;
         color: var(--mfg);
       }
       footer nav {
         display: flex;
         flex-wrap: wrap;
-        gap: 4px 18px;
+        gap: 4px 20px;
       }
-      @media (prefers-reduced-motion: reduce) {
-        html {
-          scroll-behavior: auto;
+      footer nav a {
+        color: var(--mfg);
+        font-weight: 400;
+      }
+      footer nav a:hover {
+        color: var(--fg);
+      }
+
+      @media (min-width: 720px) {
+        .list,
+        .feat {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+      @media (min-width: 1000px) {
+        .hero {
+          grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+          gap: 64px;
+          padding: 112px 0 120px;
+        }
+        .sec {
+          display: grid;
+          grid-template-columns: 240px minmax(0, 1fr);
+          gap: 56px;
+        }
+        .sh {
+          position: sticky;
+          top: 104px;
+          align-self: start;
+          margin: 0;
         }
       }
       @media (max-width: 640px) {
+        header.top {
+          position: static;
+        }
+        header.top .app {
+          padding-top: 10px;
+          padding-bottom: 8px;
+        }
+        .me {
+          width: 100%;
+        }
+        header.top nav a:first-child {
+          padding-left: 0;
+        }
+        .hero {
+          padding: 48px 0 64px;
+          gap: 44px;
+        }
         .facts {
           grid-template-columns: repeat(2, minmax(0, 1fr));
         }
-        .facts div:nth-child(3) {
-          border-left: 0;
-        }
-        .facts div:nth-child(n + 3) {
-          border-top: 1px dashed var(--line);
-        }
-        .skills div {
+        .skills > div {
           grid-template-columns: minmax(0, 1fr);
         }
         .lead {
-          font-size: 17.5px;
+          font-size: 17px;
         }
-        header.top .me {
-          width: 100%;
+        .sec {
+          padding: 64px 0;
         }
-      }
-      @media (max-width: 640px) {
         /* shortcut: sub-labels hidden on phones because the scaled SVG makes them ~7px */
         #pipe .sl {
           display: none;
@@ -597,16 +937,31 @@
           transform: translateY(9px);
         }
       }
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+        *,
+        ::before,
+        ::after {
+          animation: none !important;
+          transition: none !important;
+        }
+      }
     </style>
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
-    <div class="app">
-      <header class="top">
-        <a class="me" href="#main">Debjyoti Bandopadhyay</a>
+    <header class="top">
+      <div class="app">
+        <a class="me" href="#main"
+          ><span class="mark" aria-hidden="true">DB</span>Debjyoti
+          Bandopadhyay</a
+        >
         <nav aria-label="Main">
           <a href="#services">Expertise</a><a href="#experience">Experience</a
-          ><a href="#work">Work</a><a href="#contact">Contact</a>
+          ><a href="#work">Work</a
+          ><a class="nav-cta" href="#contact">Contact</a>
           <button id="theme" type="button" aria-label="Toggle dark mode">
             <svg
               class="moon"
@@ -640,244 +995,273 @@
             </svg>
           </button>
         </nav>
-      </header>
+      </div>
+    </header>
 
+    <div class="app">
       <main id="main">
-        <section style="padding-top: 44px">
-          <div class="id">
-            <img
-              class="avatar"
-              src="profile.jpg"
-              alt="Portrait of Debjyoti Bandopadhyay"
-              width="96"
-              height="96"
-            />
-            <p class="meta">
-              <span class="who">Debjyoti Bandopadhyay</span><br />Generative AI
-              Tech Lead · Bengaluru, India
+        <section class="hero">
+          <div>
+            <div class="id">
+              <img
+                class="avatar"
+                src="profile.jpg"
+                alt="Portrait of Debjyoti Bandopadhyay"
+                width="96"
+                height="96"
+              />
+              <p class="meta">
+                <span class="who">Debjyoti Bandopadhyay</span><br />Generative
+                AI Tech Lead · Bengaluru, India
+              </p>
+            </div>
+            <h1>Generative AI <span class="dim">Tech Lead</span></h1>
+            <p class="lead">
+              Software engineer with 5+ years of experience in Python and AWS,
+              currently leading a team that builds and operates LLM-based
+              applications in production — retrieval-augmented generation,
+              agentic workflows, evaluation and guardrails.
+            </p>
+            <div class="cta">
+              <a class="btn pri" href="#work">View selected work</a>
+              <a class="btn" href="#contact">Get in touch</a>
+            </div>
+            <div class="facts">
+              <div>
+                <strong>5+ yrs</strong><span>Software engineering</span>
+              </div>
+              <div><strong>4</strong><span>Engineers led</span></div>
+              <div>
+                <strong>2</strong><span>Production GenAI platforms</span>
+              </div>
+              <div><strong>AWS</strong><span>Primary cloud platform</span></div>
+            </div>
+          </div>
+          <div>
+            <div
+              class="fig"
+              role="img"
+              aria-label="Diagram of a retrieval pipeline: a question goes to keyword search, vector search and a knowledge graph; results are fused, reranked and passed to an LLM that returns a cited answer."
+            >
+              <svg
+                id="pipe"
+                viewBox="0 0 500 400"
+                preserveAspectRatio="xMidYMid meet"
+              ></svg>
+            </div>
+            <p class="figcap">
+              Hybrid retrieval architecture: keyword, vector and graph search,
+              fused and reranked before generation.
             </p>
           </div>
-          <h1>Generative AI Tech Lead</h1>
-          <p class="lead">
-            Software engineer with 5+ years of experience in Python and AWS,
-            currently leading a team that builds and operates LLM-based
-            applications in production — retrieval-augmented generation,
-            agentic workflows, evaluation and guardrails.
-          </p>
-          <div class="facts">
-            <div>
-              <strong>5+ yrs</strong
-              ><span>Software engineering</span>
-            </div>
-            <div><strong>4</strong><span>Engineers led</span></div>
-            <div>
-              <strong>2</strong><span>Production GenAI platforms</span>
-            </div>
-            <div>
-              <strong>AWS</strong><span>Primary cloud platform</span>
-            </div>
-          </div>
-          <div
-            class="fig"
-            role="img"
-            aria-label="Diagram of a retrieval pipeline: a question goes to keyword search, vector search and a knowledge graph; results are fused, reranked and passed to an LLM that returns a cited answer."
-          >
-            <svg
-              id="pipe"
-              viewBox="0 0 500 400"
-              preserveAspectRatio="xMidYMid meet"
-            ></svg>
-          </div>
-          <p class="figcap">
-            Hybrid retrieval architecture: keyword, vector and graph search,
-            fused and reranked before generation.
-          </p>
         </section>
 
-        <section id="services">
-          <h2>Areas of expertise</h2>
+        <section class="sec" id="services">
+          <div class="sh">
+            <h2>Areas of expertise</h2>
+            <p>From retrieval quality to production operations.</p>
+          </div>
           <ul class="list" id="svc"></ul>
         </section>
 
-        <section id="skills">
-          <h2>Technical skills</h2>
+        <section class="sec" id="skills">
+          <div class="sh">
+            <h2>Technical skills</h2>
+            <p>Tools used in production work.</p>
+          </div>
           <div class="skills" id="skillGrid"></div>
         </section>
 
-        <section id="experience">
-          <h2>Experience</h2>
+        <section class="sec" id="experience">
+          <div class="sh">
+            <h2>Experience</h2>
+            <p>B4B Technologies Pvt. Ltd. · 2021 – present</p>
+          </div>
           <ol class="jobs" id="timeline"></ol>
         </section>
 
-        <section id="work">
-          <h2>Selected work</h2>
-
-          <article class="case">
-            <p class="meta">Case study · Compliance &amp; onboarding</p>
-            <h3>AI Compliance &amp; Onboarding Platform</h3>
-            <blockquote>
-              Onboarding a corporate client means screening every director and
-              shareholder, checking documents and rating risk — slow, manual
-              work where mistakes are costly. The platform manages a client
-              from first contact to an active engagement, with AI automating
-              the checks and staff approving every decision.
-            </blockquote>
-            <ol class="feat">
-              <li>
-                <b>Case-wide screening.</b>
-                <span
-                  >Screens everyone on a compliance case for adverse media and
-                  PEP status — subjects are extracted and de-duplicated,
-                  verified in parallel, and rolled up into one case-wide
-                  summary, with per-subject retry when a check falls
-                  short.</span
-                >
-              </li>
-              <li>
-                <b>Source-grounded reports.</b>
-                <span
-                  >Code chooses the web sources; the model writes only from
-                  numbered evidence, and every citation is checked against a
-                  real source before it is shown.</span
-                >
-              </li>
-              <li>
-                <b>Explainable risk ratings.</b>
-                <span
-                  >The model scores each risk rule,
-                  and a deterministic engine applies roll-ups, floors and
-                  overrides — so every rating can be explained and
-                  reproduced.</span
-                >
-              </li>
-              <li>
-                <b>Permission-aware assistant.</b>
-                <span
-                  >A LangGraph agent that works with the platform's own data.
-                  Its tools are filtered by each user's permissions, and it
-                  proposes actions that the user must confirm before anything
-                  is written.</span
-                >
-              </li>
-              <li>
-                <b>Passport data extraction.</b>
-                <span
-                  >AWS Textract with a Claude structured-extraction fallback,
-                  backed by checked machine-readable-zone, expiry and zone
-                  validation.</span
-                >
-              </li>
-              <li>
-                <b>Safety and data residency.</b>
-                <span
-                  >Schema-checked model output, retrieved content treated as
-                  data rather than instructions, per-feature rate limits, token
-                  and time caps, versioned prompts and usage tracking — with
-                  inference on Amazon Bedrock in India, so data stays in the
-                  country.</span
-                >
-              </li>
-            </ol>
-            <div class="flow">
-              <p class="meta" style="margin: 0">Workflow · Client onboarding</p>
-              <ol>
+        <section class="sec" id="work">
+          <div class="sh">
+            <h2>Selected work</h2>
+            <p>Two production GenAI platforms.</p>
+          </div>
+          <div>
+            <article class="case">
+              <p class="meta">Case study · Compliance &amp; onboarding</p>
+              <h3>AI Compliance &amp; Onboarding Platform</h3>
+              <blockquote>
+                Onboarding a corporate client means screening every director and
+                shareholder, checking documents and rating risk — slow, manual
+                work where mistakes are costly. The platform manages a client
+                from first contact to an active engagement, with AI automating
+                the checks and staff approving every decision.
+              </blockquote>
+              <ol class="feat">
                 <li>
-                  <b>1. Client application</b><span class="who">Customer</span>
-                  <p>
-                    Completes the incorporation form and business plan, and
-                    uploads documents.
-                  </p>
+                  <b>Case-wide screening.</b>
+                  <span
+                    >Screens everyone on a compliance case for adverse media and
+                    PEP status — subjects are extracted and de-duplicated,
+                    verified in parallel, and rolled up into one case-wide
+                    summary, with per-subject retry when a check falls
+                    short.</span
+                  >
                 </li>
                 <li>
-                  <b>2. Compliance approval</b
-                  ><span class="who">Compliance</span>
-                  <p>
-                    AI check and risk rating, then human review and approval. If
-                    more information is needed, the case returns to the client.
-                  </p>
+                  <b>Source-grounded reports.</b>
+                  <span
+                    >Code chooses the web sources; the model writes only from
+                    numbered evidence, and every citation is checked against a
+                    real source before it is shown.</span
+                  >
                 </li>
                 <li>
-                  <b>3. Invoice &amp; payment</b
-                  ><span class="who">Finance</span>
-                  <p>Raise the invoice and receive payment.</p>
+                  <b>Explainable risk ratings.</b>
+                  <span
+                    >The model scores each risk rule, and a deterministic engine
+                    applies roll-ups, floors and overrides — so every rating can
+                    be explained and reproduced.</span
+                  >
                 </li>
                 <li>
-                  <b>4. Operations review</b><span class="who">Operations</span>
-                  <p>Check the application and prepare documents.</p>
-                  <ul aria-label="In parallel, outside the platform">
-                    <li>Name check with the authorities</li>
-                  </ul>
+                  <b>Permission-aware assistant.</b>
+                  <span
+                    >A LangGraph agent that works with the platform's own data.
+                    Its tools are filtered by each user's permissions, and it
+                    proposes actions that the user must confirm before anything
+                    is written.</span
+                  >
                 </li>
                 <li>
-                  <b>5. FSA form preparation</b
-                  ><span class="who">Operations</span>
-                  <p>Prepare the FSA request forms.</p>
-                  <ul aria-label="In parallel, outside the platform">
-                    <li>Submit the FSA application</li>
-                    <li>
-                      Incorporation certificate issued with the IBC number
-                    </li>
-                  </ul>
+                  <b>Passport data extraction.</b>
+                  <span
+                    >AWS Textract with a Claude structured-extraction fallback,
+                    backed by checked machine-readable-zone, expiry and zone
+                    validation.</span
+                  >
                 </li>
-                <li class="end">
-                  <b>6. Update documents</b><span class="who">Operations</span>
-                  <p>
-                    Enter the IBC number once — 18 constitutional,
-                    incorporation, statutory and beneficial-ownership documents
-                    and registers are auto-filled.
-                  </p>
-                  <ul aria-label="In parallel, outside the platform">
-                    <li>File the completed documents with the authorities</li>
-                    <li>Upload the stamped documents back to the platform</li>
-                  </ul>
+                <li>
+                  <b>Safety and data residency.</b>
+                  <span
+                    >Schema-checked model output, retrieved content treated as
+                    data rather than instructions, per-feature rate limits,
+                    token and time caps, versioned prompts and usage tracking —
+                    with inference on Amazon Bedrock in India, so data stays in
+                    the country.</span
+                  >
                 </li>
               </ol>
-              <p class="sub" style="margin: 12px 0 0; font-size: 14px">
-                ↳ steps run in parallel outside the platform, with external
-                authorities.
+              <div class="flow">
+                <p class="meta" style="margin: 0">
+                  Workflow · Client onboarding
+                </p>
+                <ol>
+                  <li>
+                    <b>1. Client application</b
+                    ><span class="who">Customer</span>
+                    <p>
+                      Completes the incorporation form and business plan, and
+                      uploads documents.
+                    </p>
+                  </li>
+                  <li>
+                    <b>2. Compliance approval</b
+                    ><span class="who">Compliance</span>
+                    <p>
+                      AI check and risk rating, then human review and approval.
+                      If more information is needed, the case returns to the
+                      client.
+                    </p>
+                  </li>
+                  <li>
+                    <b>3. Invoice &amp; payment</b
+                    ><span class="who">Finance</span>
+                    <p>Raise the invoice and receive payment.</p>
+                  </li>
+                  <li>
+                    <b>4. Operations review</b
+                    ><span class="who">Operations</span>
+                    <p>Check the application and prepare documents.</p>
+                    <ul aria-label="In parallel, outside the platform">
+                      <li>Name check with the authorities</li>
+                    </ul>
+                  </li>
+                  <li>
+                    <b>5. FSA form preparation</b
+                    ><span class="who">Operations</span>
+                    <p>Prepare the FSA request forms.</p>
+                    <ul aria-label="In parallel, outside the platform">
+                      <li>Submit the FSA application</li>
+                      <li>
+                        Incorporation certificate issued with the IBC number
+                      </li>
+                    </ul>
+                  </li>
+                  <li class="end">
+                    <b>6. Update documents</b
+                    ><span class="who">Operations</span>
+                    <p>
+                      Enter the IBC number once — 18 constitutional,
+                      incorporation, statutory and beneficial-ownership
+                      documents and registers are auto-filled.
+                    </p>
+                    <ul aria-label="In parallel, outside the platform">
+                      <li>File the completed documents with the authorities</li>
+                      <li>Upload the stamped documents back to the platform</li>
+                    </ul>
+                  </li>
+                </ol>
+                <p class="sub" style="margin: 12px 0 0; font-size: 14px">
+                  ↳ steps run in parallel outside the platform, with external
+                  authorities.
+                </p>
+              </div>
+              <p class="sub" style="margin: 0 0 18px">
+                Around the AI sits a full platform: CRM leads, pre-sales checks,
+                compliance cases, finance review, invoicing with Stripe
+                payments, dynamic forms, a WhatsApp inbox and SharePoint
+                document sync — secured with role-based access, dual approvals
+                and an audit trail.
               </p>
-            </div>
-            <p class="sub" style="margin: 0 0 18px">
-              Around the AI sits a full platform: CRM leads, pre-sales checks,
-              compliance cases, finance review, invoicing with Stripe payments,
-              dynamic forms, a WhatsApp inbox and SharePoint document sync —
-              secured with role-based access, dual approvals and an audit trail.
-            </p>
-            <ul class="tags">
-              <li>Python</li>
-              <li>FastAPI</li>
-              <li>LangGraph</li>
-              <li>LangChain</li>
-              <li>Amazon Bedrock</li>
-              <li>Claude</li>
-              <li>AWS Textract</li>
-              <li>PostgreSQL</li>
-              <li>Redis</li>
-              <li>Amazon ECS</li>
-              <li>Terraform</li>
-              <li>Stripe</li>
-            </ul>
-          </article>
+              <ul class="tags">
+                <li>Python</li>
+                <li>FastAPI</li>
+                <li>LangGraph</li>
+                <li>LangChain</li>
+                <li>Amazon Bedrock</li>
+                <li>Claude</li>
+                <li>AWS Textract</li>
+                <li>PostgreSQL</li>
+                <li>Redis</li>
+                <li>Amazon ECS</li>
+                <li>Terraform</li>
+                <li>Stripe</li>
+              </ul>
+            </article>
 
-          <article class="case">
-            <p class="meta">Case study</p>
-            <h3>Legal AI Platform</h3>
-            <blockquote>
-              A practice-management platform for law firms that combines legal
-              research, drafting, case tracking and billing, with AI-assisted
-              retrieval over statutes and case law.
-            </blockquote>
-            <ol class="feat" id="feat"></ol>
-            <div id="projStack"></div>
-          </article>
-          <div class="edu">
-            <b>Education</b><br />B.Tech, Computer Science and Engineering —
-            Brainware Group of Institutions (SDET), MAKAUT, 2021.
+            <article class="case">
+              <p class="meta">Case study</p>
+              <h3>Legal AI Platform</h3>
+              <blockquote>
+                A practice-management platform for law firms that combines legal
+                research, drafting, case tracking and billing, with AI-assisted
+                retrieval over statutes and case law.
+              </blockquote>
+              <ol class="feat" id="feat"></ol>
+              <div id="projStack"></div>
+            </article>
+            <div class="edu">
+              <b>Education</b><br />B.Tech, Computer Science and Engineering —
+              Brainware Group of Institutions (SDET), MAKAUT, 2021.
+            </div>
           </div>
         </section>
 
-        <section id="contact">
-          <h2>Contact</h2>
+        <section class="sec" id="contact">
+          <div class="sh">
+            <h2>Contact</h2>
+            <p>Email or LinkedIn — whichever suits you.</p>
+          </div>
           <div class="contact">
             <a
               id="mail"
@@ -907,15 +1291,15 @@
                   d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.75h4v11H3zM9.5 9.75h3.8v1.5h.05c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.78 2.65 4.78 6.1v5.45h-4v-4.83c0-1.15-.02-2.63-1.6-2.63-1.6 0-1.85 1.25-1.85 2.55v4.91h-4z"
                 />
               </svg>
-              <div>
-                LinkedIn
-              </div></a
+              <div>LinkedIn</div></a
             >
           </div>
         </section>
       </main>
+    </div>
 
-      <footer>
+    <footer>
+      <div class="app">
         <span>© 2026 Debjyoti Bandopadhyay · Bengaluru</span>
         <nav aria-label="Footer">
           <a href="#services">Expertise</a><a href="#experience">Experience</a
@@ -924,8 +1308,8 @@
             >LinkedIn</a
           >
         </nav>
-      </footer>
-    </div>
+      </div>
+    </footer>
 
     <script>
       {
@@ -1126,7 +1510,7 @@
         const node = (x, y, w, label, sub, acc) =>
           `<g><rect x="${x}" y="${y}" width="${w}" height="52" rx="6" style="fill:var(--card);stroke:${acc ? "var(--acc)" : "var(--line)"}" stroke-width="1.5" ${acc ? "" : 'stroke-dasharray="5 4"'}/><text x="${x + w / 2}" y="${y + 23}" class="ml" text-anchor="middle" style="fill:var(--fg)" font-size="14.5" font-weight="600" font-family="Geist Mono,monospace">${label}</text><text x="${x + w / 2}" y="${y + 41}" class="sl" text-anchor="middle" style="fill:var(--mfg)" font-size="11.5" font-family="Geist Mono,monospace">${sub}</text></g>`;
         const path = (d) =>
-          `<path d="${d}" fill="none" style="stroke:var(--line)" stroke-width="1.5"/>`;
+          `<path d="${d}" fill="none" style="stroke:var(--line)" stroke-width="1.5"/><path class="pulse" d="${d}" fill="none" style="stroke:var(--acc)" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="14 106"/>`;
         document.getElementById("pipe").innerHTML = `
 ${path("M250 74 C250 108 90 108 90 140")}${path("M250 74 L250 140")}${path("M250 74 C250 108 410 108 410 140")}
 ${path("M90 192 C90 224 250 218 250 236")}${path("M250 192 L250 236")}${path("M410 192 C410 224 250 218 250 236")}
@@ -1140,11 +1524,60 @@ ${node(130, 314, 240, "Answer", "cited · verified · guarded", 1)}`;
         const mail = document.getElementById("mail");
         mail.addEventListener("click", () => {
           const addr = new URL(mail.href).searchParams.get("to");
-          navigator.clipboard?.writeText(addr).then(() => {
-            mail.lastElementChild.textContent = `Copied ${addr}`;
-            setTimeout(() => (mail.lastElementChild.textContent = "Email"), 3000);
-          }, () => {});
+          navigator.clipboard?.writeText(addr).then(
+            () => {
+              mail.lastElementChild.textContent = `Copied ${addr}`;
+              setTimeout(
+                () => (mail.lastElementChild.textContent = "Email"),
+                3000,
+              );
+            },
+            () => {},
+          );
         });
+        // motion: scroll reveal and count-up; skipped for reduced-motion visitors
+        if (
+          !matchMedia("(prefers-reduced-motion: reduce)").matches &&
+          "IntersectionObserver" in window
+        ) {
+          const io = new IntersectionObserver(
+            (entries) =>
+              entries.forEach(({ isIntersecting, target: el }) => {
+                if (!isIntersecting) return;
+                io.unobserve(el);
+                el.classList.add("in");
+                // drop the reveal classes after, so hover transitions work again
+                const done = (ev) => {
+                  if (ev.target !== el) return;
+                  el.classList.remove("rv", "in");
+                  el.removeEventListener("transitionend", done);
+                };
+                el.addEventListener("transitionend", done);
+              }),
+            { rootMargin: "0px 0px -8% 0px" },
+          );
+          document
+            .querySelectorAll(
+              ".sh, .list > li, .skills > div, .jobs > li, .case, .feat li, .flow, .edu, .contact a",
+            )
+            .forEach((el) => {
+              const i = [...el.parentNode.children].indexOf(el);
+              el.style.setProperty("--d", `${Math.min(i, 5) * 70}ms`);
+              el.classList.add("rv");
+              io.observe(el);
+            });
+          document.querySelectorAll(".facts strong").forEach((el) => {
+            const [, n, rest] = el.textContent.match(/^(\d+)(.*)$/) || [];
+            if (!n) return;
+            const t0 = performance.now() + 400;
+            const tick = (t) => {
+              const k = Math.max(0, Math.min((t - t0) / 1200, 1));
+              el.textContent = Math.round(n * (1 - (1 - k) ** 3)) + rest;
+              if (k < 1) requestAnimationFrame(tick);
+            };
+            requestAnimationFrame(tick);
+          });
+        }
         const root = document.documentElement;
         document.getElementById("theme").addEventListener("click", () => {
           const dark = root.dataset.theme
