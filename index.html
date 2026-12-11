@@ -434,6 +434,72 @@
       .jobs ul li::marker {
         color: var(--acc);
       }
+      .flow {
+        margin: 0 0 24px;
+        padding: 18px 20px;
+        border: 1px solid var(--line);
+        border-radius: 6px;
+        background: var(--card);
+      }
+      .flow > ol {
+        list-style: none;
+        margin: 12px 0 0;
+        padding: 0;
+      }
+      .flow > ol > li {
+        position: relative;
+        padding: 0 0 16px 22px;
+        border-left: 1px solid var(--line);
+        margin-left: 5px;
+      }
+      .flow > ol > li:last-child {
+        padding-bottom: 0;
+        border-left-color: transparent;
+      }
+      .flow > ol > li::before {
+        content: "";
+        position: absolute;
+        left: -6px;
+        top: 6px;
+        width: 9px;
+        height: 9px;
+        border-radius: 50%;
+        background: var(--card);
+        border: 1px solid var(--acc);
+      }
+      .flow > ol > li.end::before {
+        background: var(--acc);
+      }
+      .flow b {
+        font-family: var(--mono);
+        font-weight: 500;
+      }
+      .flow .who {
+        font-family: var(--mono);
+        font-size: 12px;
+        padding: 0 6px;
+        margin-left: 6px;
+        border: 1px solid var(--line);
+        border-radius: 4px;
+        color: var(--mfg);
+      }
+      .flow p {
+        margin: 2px 0 0;
+        color: var(--mfg);
+      }
+      .flow ul {
+        margin: 6px 0 0;
+        padding: 6px 0 6px 12px;
+        list-style: none;
+        border-left: 2px dashed var(--line);
+        font-size: 14px;
+        color: var(--mfg);
+      }
+      .flow ul li::before {
+        content: "↳ ";
+        font-family: var(--mono);
+        color: var(--acc);
+      }
       .feat {
         margin: 0 0 24px;
         padding-left: 22px;
@@ -773,6 +839,65 @@
                 >
               </li>
             </ol>
+            <div class="flow">
+              <p class="meta" style="margin: 0">Workflow · Client onboarding</p>
+              <ol>
+                <li>
+                  <b>1. Client application</b><span class="who">Customer</span>
+                  <p>
+                    Completes the incorporation form and business plan, and
+                    uploads documents.
+                  </p>
+                </li>
+                <li>
+                  <b>2. Compliance approval</b
+                  ><span class="who">Compliance</span>
+                  <p>
+                    AI check and risk rating, then human review and approval. If
+                    more information is needed, the case returns to the client.
+                  </p>
+                </li>
+                <li>
+                  <b>3. Invoice &amp; payment</b
+                  ><span class="who">Finance</span>
+                  <p>Raise the invoice and receive payment.</p>
+                </li>
+                <li>
+                  <b>4. Operations review</b><span class="who">Operations</span>
+                  <p>Check the application and prepare documents.</p>
+                  <ul aria-label="In parallel, outside the platform">
+                    <li>Name check with the authorities</li>
+                  </ul>
+                </li>
+                <li>
+                  <b>5. FSA form preparation</b
+                  ><span class="who">Operations</span>
+                  <p>Prepare the FSA request forms.</p>
+                  <ul aria-label="In parallel, outside the platform">
+                    <li>Submit the FSA application</li>
+                    <li>
+                      Incorporation certificate issued with the IBC number
+                    </li>
+                  </ul>
+                </li>
+                <li class="end">
+                  <b>6. Update documents</b><span class="who">Operations</span>
+                  <p>
+                    Enter the IBC number once — 18 constitutional,
+                    incorporation, statutory and beneficial-ownership documents
+                    and registers are auto-filled.
+                  </p>
+                  <ul aria-label="In parallel, outside the platform">
+                    <li>File the completed documents with the authorities</li>
+                    <li>Upload the stamped documents back to the platform</li>
+                  </ul>
+                </li>
+              </ol>
+              <p class="sub" style="margin: 12px 0 0; font-size: 14px">
+                ↳ steps run in parallel outside the platform, with external
+                authorities.
+              </p>
+            </div>
             <p class="sub" style="margin: 0 0 18px">
               Around the AI sits a full platform: CRM leads, pre-sales checks,
               compliance cases, finance review, invoicing with Stripe payments,
