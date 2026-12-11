@@ -4,14 +4,17 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <title>Debjyoti Bandopadhyay — Generative AI Tech Lead</title>
-    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%23111'/><text x='16' y='22' font-size='16' font-family='monospace' fill='white' text-anchor='middle'>DB</text></svg>" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%23111'/><text x='16' y='22' font-size='16' font-family='monospace' fill='white' text-anchor='middle'>DB</text></svg>"
+    />
     <meta
       name="description"
       content="Debjyoti Bandopadhyay is a Generative AI Tech Lead in Bengaluru who designs and ships production RAG, AI workflow and cloud backend systems on AWS."
     />
     <meta
       name="claude:search"
-      content="A minimal, editorial portfolio website for a Generative AI tech lead. Visitors read a value proposition, services, skills, a career timeline, AI compliance platform and legal AI platform case studies and contact links. Single narrow column, monospace headings, light and dark themes with a toggle. Also called a developer portfolio, personal homepage or online resume."
+      content="A minimal, editorial portfolio website for a Generative AI tech lead. Visitors read a summary, areas of expertise, skills, a career timeline, AI compliance platform and legal AI platform case studies and contact links. Single narrow column, monospace headings, light and dark themes with a toggle. Also called a developer portfolio, personal homepage or online resume."
     />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link
@@ -229,10 +232,6 @@
         letter-spacing: -0.02em;
         margin: 0 0 20px;
       }
-      h1 em {
-        font-style: normal;
-        color: var(--acc);
-      }
       h2 {
         font-size: 24px;
         line-height: 1.3;
@@ -256,39 +255,6 @@
       .sub {
         color: var(--mfg);
         margin: 0 0 28px;
-      }
-      .cta {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 12px;
-        margin-bottom: 8px;
-      }
-      .btn {
-        display: inline-flex;
-        align-items: center;
-        min-height: 44px;
-        padding: 0 18px;
-        border-radius: 6px;
-        font-family: var(--mono);
-        font-size: 15px;
-        font-weight: 500;
-        text-decoration: none;
-        border: 1px solid var(--line);
-        color: var(--fg);
-        background: var(--card);
-      }
-      .btn:hover {
-        border-color: var(--acc);
-        color: var(--acc);
-      }
-      .btn.p {
-        background: var(--acc);
-        border-color: var(--acc);
-        color: var(--acc-fg);
-      }
-      .btn.p:hover {
-        opacity: 0.9;
-        color: var(--acc-fg);
       }
       .fig {
         position: relative;
@@ -552,26 +518,33 @@
         gap: 12px;
       }
       .contact a {
-        display: block;
+        display: grid;
+        grid-template-columns: auto minmax(0, 1fr) auto;
+        align-items: center;
+        gap: 14px;
         text-decoration: none;
         color: var(--fg);
         border: 1px solid var(--line);
         border-radius: 6px;
         padding: 16px 18px;
         background: var(--card);
+        transition: border-color 0.15s;
       }
-      .contact a:hover {
+      .contact a:hover,
+      .contact a:focus-visible {
         border-color: var(--acc);
       }
-      .contact small {
-        display: block;
-        font-family: var(--mono);
-        font-size: 13px;
-        color: var(--mfg);
-        font-weight: 400;
+      .contact svg {
+        width: 40px;
+        height: 40px;
+        padding: 9px;
+        border-radius: 6px;
+        background: var(--muted);
+        color: var(--acc);
       }
-      .contact span {
-        overflow-wrap: anywhere;
+      .contact div {
+        font-family: var(--mono);
+        font-weight: 500;
       }
       footer {
         border-top: 1px solid var(--line);
@@ -588,21 +561,7 @@
         flex-wrap: wrap;
         gap: 4px 18px;
       }
-      .pulse {
-        animation: travel 3.6s linear infinite;
-      }
-      @keyframes travel {
-        from {
-          stroke-dashoffset: 120;
-        }
-        to {
-          stroke-dashoffset: 0;
-        }
-      }
       @media (prefers-reduced-motion: reduce) {
-        .pulse {
-          animation: none;
-        }
         html {
           scroll-behavior: auto;
         }
@@ -645,7 +604,7 @@
       <header class="top">
         <a class="me" href="#main">Debjyoti Bandopadhyay</a>
         <nav aria-label="Main">
-          <a href="#services">Services</a><a href="#experience">Experience</a
+          <a href="#services">Expertise</a><a href="#experience">Experience</a
           ><a href="#work">Work</a><a href="#contact">Contact</a>
           <button id="theme" type="button" aria-label="Toggle dark mode">
             <svg
@@ -697,29 +656,24 @@
               Tech Lead · Bengaluru, India
             </p>
           </div>
-          <h1>I build Generative AI that businesses can <em>trust</em>.</h1>
+          <h1>Generative AI Tech Lead</h1>
           <p class="lead">
-            Hi, I'm Debjyoti. For <strong>5+ years</strong> I've turned
-            ambitious ideas into reliable software on AWS — and today I lead a
-            team that takes
-            <strong>LLM-powered products from prototype to production</strong>:
-            accurate, cited answers, safe by design, and engineered to scale.
+            Software engineer with 5+ years of experience in Python and AWS,
+            currently leading a team that builds and operates LLM-based
+            applications in production — retrieval-augmented generation,
+            agentic workflows, evaluation and guardrails.
           </p>
-          <div class="cta">
-            <a class="btn p" href="#contact">Start a conversation</a>
-            <a class="btn" href="#work">See my work</a>
-          </div>
           <div class="facts">
             <div>
               <strong>5+ yrs</strong
-              ><span>Shipping Python &amp; cloud systems</span>
+              ><span>Software engineering</span>
             </div>
-            <div><strong>4</strong><span>Engineers led and mentored</span></div>
+            <div><strong>4</strong><span>Engineers led</span></div>
             <div>
-              <strong>3</strong><span>Promotions, trainee to tech lead</span>
+              <strong>2</strong><span>Production GenAI platforms</span>
             </div>
             <div>
-              <strong>Live</strong><span>GenAI in production on AWS</span>
+              <strong>AWS</strong><span>Primary cloud platform</span>
             </div>
           </div>
           <div
@@ -734,44 +688,28 @@
             ></svg>
           </div>
           <p class="figcap">
-            How I build trustworthy answers: three kinds of retrieval, one
-            verified response.
+            Hybrid retrieval architecture: keyword, vector and graph search,
+            fused and reranked before generation.
           </p>
         </section>
 
         <section id="services">
-          <h2>How I help teams win with AI</h2>
-          <p class="sub">
-            Most AI pilots stall before they reach real users. I close that gap
-            — combining hands-on engineering with the leadership to deliver.
-          </p>
+          <h2>Areas of expertise</h2>
           <ul class="list" id="svc"></ul>
         </section>
 
         <section id="skills">
-          <h2>A complete toolkit, from model to metal</h2>
-          <p class="sub">
-            Deep expertise across the whole stack an AI product needs — so
-            nothing gets lost between the prototype and the platform.
-          </p>
+          <h2>Technical skills</h2>
           <div class="skills" id="skillGrid"></div>
         </section>
 
         <section id="experience">
-          <h2>A track record of growth</h2>
-          <p class="sub">
-            Three promotions at B4B Technologies (B4b.ai) — each role adding a
-            new layer, from serverless and frontend to backend architecture and,
-            now, leading Generative AI delivery.
-          </p>
+          <h2>Experience</h2>
           <ol class="jobs" id="timeline"></ol>
         </section>
 
         <section id="work">
           <h2>Selected work</h2>
-          <p class="sub">
-            Real systems, engineered for production — not demos.
-          </p>
 
           <article class="case">
             <p class="meta">Case study · Compliance &amp; onboarding</p>
@@ -779,13 +717,13 @@
             <blockquote>
               Onboarding a corporate client means screening every director and
               shareholder, checking documents and rating risk — slow, manual
-              work where mistakes are costly. This platform takes a customer
-              from first contact to a working engagement, with AI doing the
-              heavy lifting and people staying in control.
+              work where mistakes are costly. The platform manages a client
+              from first contact to an active engagement, with AI automating
+              the checks and staff approving every decision.
             </blockquote>
             <ol class="feat">
               <li>
-                <b>One-click case screening.</b>
+                <b>Case-wide screening.</b>
                 <span
                   >Screens everyone on a compliance case for adverse media and
                   PEP status — subjects are extracted and de-duplicated,
@@ -795,7 +733,7 @@
                 >
               </li>
               <li>
-                <b>Answers grounded in real sources.</b>
+                <b>Source-grounded reports.</b>
                 <span
                   >Code chooses the web sources; the model writes only from
                   numbered evidence, and every citation is checked against a
@@ -805,23 +743,23 @@
               <li>
                 <b>Explainable risk ratings.</b>
                 <span
-                  >"The model judges, code decides": AI scores each risk rule,
+                  >The model scores each risk rule,
                   and a deterministic engine applies roll-ups, floors and
                   overrides — so every rating can be explained and
                   reproduced.</span
                 >
               </li>
               <li>
-                <b>A permission-aware AI assistant.</b>
+                <b>Permission-aware assistant.</b>
                 <span
                   >A LangGraph agent that works with the platform's own data.
                   Its tools are filtered by each user's permissions, and it
-                  proposes actions that the user confirms — it never writes on
-                  its own.</span
+                  proposes actions that the user must confirm before anything
+                  is written.</span
                 >
               </li>
               <li>
-                <b>Passport reading in seconds.</b>
+                <b>Passport data extraction.</b>
                 <span
                   >AWS Textract with a Claude structured-extraction fallback,
                   backed by checked machine-readable-zone, expiry and zone
@@ -829,7 +767,7 @@
                 >
               </li>
               <li>
-                <b>Safe and compliant by design.</b>
+                <b>Safety and data residency.</b>
                 <span
                   >Schema-checked model output, retrieved content treated as
                   data rather than instructions, per-feature rate limits, token
@@ -924,10 +862,9 @@
             <p class="meta">Case study</p>
             <h3>Legal AI Platform</h3>
             <blockquote>
-              Law firms juggle research, drafting, deadlines and billing across
-              scattered tools. This system brings everything together in one
-              AI-powered practice platform — so lawyers find the right precedent
-              in seconds, draft faster, and never miss a hearing.
+              A practice-management platform for law firms that combines legal
+              research, drafting, case tracking and billing, with AI-assisted
+              retrieval over statutes and case law.
             </blockquote>
             <ol class="feat" id="feat"></ol>
             <div id="projStack"></div>
@@ -939,19 +876,37 @@
         </section>
 
         <section id="contact">
-          <h2>Ready to put AI to work?</h2>
-          <p class="sub">
-            Whether you're starting from an idea or rescuing a prototype that
-            isn't production-ready, I'd love to hear about it. Based in
-            Bengaluru, working with teams anywhere.
-          </p>
+          <h2>Contact</h2>
           <div class="contact">
             <a href="mailto:mr.db.cse@gmail.com"
-              ><small>Email me</small><span>mr.db.cse@gmail.com</span></a
+              ><svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <rect x="3" y="5" width="18" height="14" rx="2" />
+                <path d="m3 7 9 6 9-6" />
+              </svg>
+              <div>
+                Email
+              </div></a
             >
-            <a href="https://www.linkedin.com/in/debjyoti-banerjee-cse"
-              ><small>Connect on LinkedIn</small
-              ><span>linkedin.com/in/debjyoti-banerjee-cse</span></a
+            <a
+              href="https://www.linkedin.com/in/debjyoti-banerjee-cse"
+              target="_blank"
+              rel="noopener"
+              ><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path
+                  d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.75h4v11H3zM9.5 9.75h3.8v1.5h.05c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.78 2.65 4.78 6.1v5.45h-4v-4.83c0-1.15-.02-2.63-1.6-2.63-1.6 0-1.85 1.25-1.85 2.55v4.91h-4z"
+                />
+              </svg>
+              <div>
+                LinkedIn
+              </div></a
             >
           </div>
         </section>
@@ -960,7 +915,7 @@
       <footer>
         <span>© 2026 Debjyoti Bandopadhyay · Bengaluru</span>
         <nav aria-label="Footer">
-          <a href="#services">Services</a><a href="#experience">Experience</a
+          <a href="#services">Expertise</a><a href="#experience">Experience</a
           ><a href="#work">Work</a
           ><a href="https://www.linkedin.com/in/debjyoti-banerjee-cse"
             >LinkedIn</a
@@ -976,33 +931,33 @@
         const services = [
           [
             '<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>',
-            "AI search & RAG that gets it right",
-            "Hybrid keyword, semantic and knowledge-graph retrieval with reranking — so your AI answers from the right sources, with citations users can check.",
+            "Retrieval-augmented generation",
+            "Hybrid keyword, vector and knowledge-graph retrieval with reranking and source citations.",
           ],
           [
             '<path d="M4 6h6v5H4zM14 13h6v5h-6zM10 8.5h2a2 2 0 0 1 2 2v5"/>',
-            "Intelligent AI workflows",
-            "Multi-step LangGraph workflows that orchestrate retrieval, reasoning and generation into dependable, production-grade AI features.",
+            "Agentic workflows",
+            "Multi-step LangGraph workflows combining retrieval, tool use and generation.",
           ],
           [
             '<path d="M12 3 4 6v6c0 4.5 3.4 8.3 8 9 4.6-.7 8-4.5 8-9V6z"/><path d="m9 12 2 2 4-4"/>',
-            "Safe, measurable AI",
-            "Guardrails on every model interaction and rigorous RAG evaluation, so quality is proven with every release — not assumed.",
+            "LLM evaluation and guardrails",
+            "Input and output guardrails, schema-validated responses and RAG evaluation run on each release.",
           ],
           [
             '<path d="M7 18a4 4 0 0 1-.6-8A6 6 0 0 1 18 9a4 4 0 0 1-1 9z"/>',
-            "Cloud-native backends",
-            "Fast FastAPI services, the right data stores and automated CI/CD on AWS — the solid foundation every AI product runs on.",
+            "Backend and cloud engineering",
+            "FastAPI services, PostgreSQL, MongoDB and Redis, containerised and deployed to AWS through CI/CD.",
           ],
           [
             '<circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M16 5a3 3 0 0 1 0 6M21 20c0-2.6-1.6-4.8-4-5.6"/>',
             "Technical leadership",
-            "Planning, code reviews, mentoring and hiring — I help engineering teams move faster and raise the bar together.",
+            "Sprint planning, architecture decisions, code review, mentoring and technical interviews.",
           ],
           [
             '<path d="M5 12h14M13 6l6 6-6 6"/>',
-            "Prototype to production",
-            "From a promising demo to a deployed, monitored product: I own the hard last mile that most AI projects never finish.",
+            "Production operations",
+            "Deployment, monitoring, rate limiting and cost tracking for LLM features in production.",
           ],
         ];
         const skills = [
@@ -1070,66 +1025,66 @@
             t: "Tech Lead",
             w: "Dec 2024 – Present",
             now: 1,
-            s: "Leading a four-person team that builds and ships a production Generative AI application.",
+            s: "Lead a team of four engineers building production Generative AI applications.",
             b: [
-              "Own technical delivery end to end — from task planning and architecture decisions to production release.",
-              "Built RAG pipelines on LangChain and AWS Bedrock that ground every answer in trusted sources.",
-              "Engineered hybrid retrieval across OpenSearch and Qdrant with a reranking stage, so the model sees only the most relevant context.",
-              "Added GraphRAG on Neo4j and LangGraph orchestration for richer, multi-step answers.",
-              "Introduced LLM guardrails and RAG evaluation to keep quality measurable with every change.",
-              "Raise the team's bar through code reviews, mentoring and technical hiring.",
+              "Responsible for technical delivery, from task planning and architecture to production release.",
+              "Built RAG pipelines on LangChain and AWS Bedrock with source-grounded, cited answers.",
+              "Implemented hybrid retrieval across OpenSearch and Qdrant with a reranking stage.",
+              "Added GraphRAG on Neo4j and LangGraph orchestration for multi-step queries.",
+              "Introduced LLM guardrails and RAG evaluation into the release process.",
+              "Conduct code reviews, mentor engineers and take part in technical hiring.",
             ],
           },
           {
             t: "Senior Software Engineer",
             w: "Sep 2022 – Nov 2024",
-            s: "Designed and delivered the backend services behind the company's products.",
+            s: "Designed and built backend services for the company's products.",
             b: [
-              "Built clean, well-structured REST APIs in Python with FastAPI.",
-              "Integrated PostgreSQL on Amazon RDS, MongoDB and a Redis caching layer for speed at scale.",
+              "Built REST APIs in Python with FastAPI.",
+              "Integrated PostgreSQL on Amazon RDS, MongoDB and a Redis caching layer.",
               "Containerised services with Docker and automated deployment to Amazon ECS with GitHub Actions.",
             ],
           },
           {
             t: "Software Engineer",
             w: "Feb 2022 – Aug 2022",
-            s: "Delivered polished user-facing features.",
+            s: "Built user-facing features for web applications.",
             b: [
               "Built responsive interfaces in React with Material UI.",
-              "Kept application state predictable with Redux Toolkit.",
+              "Managed application state with Redux Toolkit.",
             ],
           },
           {
             t: "Software Engineer Trainee",
             w: "Apr 2021 – Jan 2022",
-            s: "Started on serverless cloud engineering.",
+            s: "Worked on serverless backend services on AWS.",
             b: [
               "Shipped serverless REST APIs on AWS Lambda and Amazon API Gateway.",
               "Implemented PostgreSQL data access on Amazon RDS with Peewee ORM.",
-              "Kept services healthy with Amazon CloudWatch monitoring.",
+              "Monitored services with Amazon CloudWatch.",
             ],
           },
         ];
         const feats = [
           [
-            "AI legal research you can trust.",
+            "Legal research.",
             "Search across laws, acts and case precedents in plain language — hybrid keyword, semantic and knowledge-graph retrieval returns answers with citations to the source.",
           ],
           [
-            "Answers you can verify.",
+            "Citation verification.",
             "LLM reranking surfaces the strongest evidence, and every citation is checked against the passage it came from.",
           ],
           [
-            "Drafting and translation, accelerated.",
+            "Drafting and translation.",
             "Ready templates for notices, agreements and affidavits with auto-fill, plus AI translation, transcription and proofreading.",
           ],
           [
-            "The whole practice in one place.",
+            "Practice management.",
             "Client profiles with KYC, case timelines, court calendars synced with Google Calendar and Outlook, reminders over SMS, email and WhatsApp, and GST-compliant billing.",
           ],
           [
-            "Secure and measurably accurate.",
-            "Role-based access and audit logs protect client data, while guardrails and LLM-as-a-judge evaluation keep AI answers safe and on point.",
+            "Security and evaluation.",
+            "Role-based access and audit logs protect client data, while guardrails and LLM-as-a-judge evaluation monitor answer quality.",
           ],
         ];
         const tags = (a) =>
@@ -1168,15 +1123,15 @@
         const node = (x, y, w, label, sub, acc) =>
           `<g><rect x="${x}" y="${y}" width="${w}" height="52" rx="6" style="fill:var(--card);stroke:${acc ? "var(--acc)" : "var(--line)"}" stroke-width="1.5" ${acc ? "" : 'stroke-dasharray="5 4"'}/><text x="${x + w / 2}" y="${y + 23}" class="ml" text-anchor="middle" style="fill:var(--fg)" font-size="14.5" font-weight="600" font-family="Geist Mono,monospace">${label}</text><text x="${x + w / 2}" y="${y + 41}" class="sl" text-anchor="middle" style="fill:var(--mfg)" font-size="11.5" font-family="Geist Mono,monospace">${sub}</text></g>`;
         const path = (d) =>
-          `<path d="${d}" fill="none" style="stroke:var(--line)" stroke-width="1.5"/><path class="pulse" d="${d}" fill="none" style="stroke:var(--acc)" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="14 106"/>`;
+          `<path d="${d}" fill="none" style="stroke:var(--line)" stroke-width="1.5"/>`;
         document.getElementById("pipe").innerHTML = `
 ${path("M250 74 C250 108 90 108 90 140")}${path("M250 74 L250 140")}${path("M250 74 C250 108 410 108 410 140")}
 ${path("M90 192 C90 224 250 218 250 236")}${path("M250 192 L250 236")}${path("M410 192 C410 224 250 218 250 236")}
 ${path("M250 288 L250 314")}
-${node(170, 22, 160, "Question", "plain language", 1)}
+${node(170, 22, 160, "Query", "natural language", 1)}
 ${node(20, 140, 140, "Keyword", "BM25 · OpenSearch")}${node(180, 140, 140, "Semantic", "Vectors · Qdrant")}${node(340, 140, 140, "Graph", "Knowledge · Neo4j")}
-${node(160, 236, 180, "Fuse + rerank", "best evidence first")}
-${node(130, 314, 240, "Trusted answer", "cited · verified · guarded", 1)}`;
+${node(160, 236, 180, "Fuse + rerank", "top-k evidence")}
+${node(130, 314, 240, "Answer", "cited · verified · guarded", 1)}`;
 
         const root = document.documentElement;
         document.getElementById("theme").addEventListener("click", () => {
