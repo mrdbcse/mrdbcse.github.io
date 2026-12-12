@@ -3,19 +3,44 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>Debjyoti Bandopadhyay — Generative AI Tech Lead</title>
+    <title>Debjyoti Bandopadhyay — AI Engineer</title>
     <link
       rel="icon"
       href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%23111'/><text x='16' y='22' font-size='16' font-family='monospace' fill='white' text-anchor='middle'>DB</text></svg>"
     />
     <meta
       name="description"
-      content="Debjyoti Bandopadhyay is a Generative AI Tech Lead in Bengaluru who designs and ships production RAG, AI workflow and cloud backend systems on AWS."
+      content="Debjyoti Bandopadhyay is an AI Engineer in Bengaluru with 6+ years of experience in full-stack, Generative AI and agentic AI projects, shipping production RAG and agent systems on AWS."
     />
     <meta
       name="claude:search"
-      content="A minimal, editorial portfolio website for a Generative AI tech lead. Visitors read a summary, areas of expertise, skills, a career timeline, AI compliance platform and legal AI platform case studies and contact links. Sticky header, two-column hero with an animated pipeline diagram, numbered sections with card layouts, light and dark themes with a toggle. Also called a developer portfolio, personal homepage or online resume."
+      content="A minimal, editorial portfolio website for an AI engineer. Visitors read a summary, areas of expertise, skills, a career timeline, AI compliance platform, legal AI platform, telecom invoice RAG and healthcare AI agent suite case studies and contact links. Sticky header, two-column hero with an animated pipeline diagram, numbered sections with card layouts, light and dark themes with a toggle. Also called a developer portfolio, personal homepage or online resume."
     />
+    <link rel="canonical" href="https://mrdbcse.github.io/" />
+    <meta property="og:type" content="profile" />
+    <meta property="og:url" content="https://mrdbcse.github.io/" />
+    <meta property="og:title" content="Debjyoti Bandopadhyay — AI Engineer" />
+    <meta property="og:description" content="Debjyoti Bandopadhyay is an AI Engineer in Bengaluru with 6+ years of experience in full-stack, Generative AI and agentic AI projects, shipping production RAG and agent systems on AWS." />
+    <meta property="og:image" content="https://mrdbcse.github.io/og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Debjyoti Bandopadhyay, AI Engineer, with an orbit diagram of four AI platforms" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Debjyoti Bandopadhyay",
+        "jobTitle": "AI Engineer",
+        "url": "https://mrdbcse.github.io/",
+        "image": "https://mrdbcse.github.io/profile.jpg",
+        "worksFor": { "@type": "Organization", "name": "B4B Technologies Pvt. Ltd." },
+        "alumniOf": { "@type": "CollegeOrUniversity", "name": "Brainware Group of Institutions (SDET), Maulana Abul Kalam Azad University of Technology, West Bengal" },
+        "address": { "@type": "PostalAddress", "addressLocality": "Bengaluru", "addressCountry": "IN" },
+        "sameAs": ["https://www.linkedin.com/in/debjyoti-banerjee-cse"],
+        "knowsAbout": ["Generative AI", "Retrieval-augmented generation", "LangGraph", "LangChain", "AWS", "Python"]
+      }
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link
       href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap"
@@ -30,7 +55,7 @@
     <style>
       /* VOICE: calm, senior engineer; outcome-led copy, every claim traceable to the resume.
    IDEA: a product-grade personal site — numbered sections with a sticky label rail, content in quiet cards.
-   PICTURE: line-drawn retrieval pipeline on a dot grid, signal travelling through.
+   PICTURE: orbit diagram — four platforms circling a LangGraph core, capability dots in motion, on a dot grid, signal travelling through.
    COLOUR and TYPE: near-white #fbfbfc / ink #0e1116 with one blue accent #2f5bea (night: #0a0c10 / #e6e8ec / #86a2ff); Geist text and headings, Geist Mono for labels.
    LAYOUT: 72rem container, sticky blurred header, two-column hero, 240px section rail + content on desktop. */
       :root {
@@ -181,6 +206,10 @@
         color: var(--fg);
         background: var(--muted);
         text-decoration: none;
+      }
+      header.top nav a[aria-current]:not(.nav-cta) {
+        color: var(--fg);
+        background: var(--muted);
       }
       header.top nav a.nav-cta {
         color: var(--bg);
@@ -418,31 +447,25 @@
       .hero > div:last-child {
         animation-delay: 0.2s;
       }
-      #pipe g {
+      #pipe .pop {
         transform-box: fill-box;
         transform-origin: center;
-        animation: pop 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+        animation: pop 0.6s var(--d, 0.45s) cubic-bezier(0.2, 0.7, 0.2, 1) both;
       }
-      #pipe g:nth-of-type(1) {
-        animation-delay: 0.45s;
-      }
-      #pipe g:nth-of-type(2) {
-        animation-delay: 0.6s;
-      }
-      #pipe g:nth-of-type(3) {
-        animation-delay: 0.68s;
-      }
-      #pipe g:nth-of-type(4) {
-        animation-delay: 0.76s;
-      }
-      #pipe g:nth-of-type(5) {
-        animation-delay: 0.92s;
-      }
-      #pipe g:nth-of-type(6) {
-        animation-delay: 1.08s;
-      }
-      #pipe g:nth-of-type(6) rect {
+      #pipe .core circle {
         animation: glow 2.8s 1.8s ease-in-out infinite;
+      }
+      #pipe .spin {
+        transform-origin: 250px 200px;
+        animation: spin 48s linear infinite;
+      }
+      #pipe .drift {
+        animation: travel 9s linear infinite;
+      }
+      @keyframes spin {
+        to {
+          transform: rotate(360deg);
+        }
       }
       @keyframes rise {
         from {
@@ -789,16 +812,104 @@
         color: var(--acc);
       }
       .edu {
+        position: relative;
+        overflow: hidden;
         margin-top: 24px;
-        padding: 20px 24px;
+        padding: clamp(22px, 3.5vw, 32px);
         border: 1px solid var(--line);
+        border-radius: 20px;
+        background:
+          radial-gradient(circle at 100% 0, var(--soft), transparent 60%),
+          var(--card);
+        box-shadow: var(--shadow);
+        display: grid;
+        grid-template-columns: auto 1fr auto;
+        gap: 22px;
+        align-items: center;
+      }
+      .edu::before {
+        content: "";
+        position: absolute;
+        inset: 0 auto 0 0;
+        width: 3px;
+        background: linear-gradient(var(--acc), transparent);
+      }
+      .edu > svg {
+        width: 56px;
+        height: 56px;
+        padding: 14px;
         border-radius: 16px;
-        background: var(--card);
+        background: var(--soft);
+        color: var(--acc);
+        align-self: start;
+      }
+      .edu .meta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px 10px;
+        align-items: center;
+        font-family: var(--mono);
+        font-size: 12px;
+        color: var(--acc);
+        margin: 0 0 8px;
+      }
+      .edu .meta time {
         color: var(--mfg);
       }
-      .edu b {
-        color: var(--fg);
-        font-weight: 600;
+      .edu h3 {
+        margin: 0;
+        font-size: clamp(17px, 2vw, 20px);
+        letter-spacing: -0.01em;
+      }
+      .edu p {
+        margin: 4px 0 0;
+        color: var(--mfg);
+      }
+      .edu .uni {
+        font-size: 13.5px;
+        line-height: 1.5;
+        max-width: 56ch;
+      }
+      .edu .tags {
+        margin-top: 14px;
+      }
+      .gpa {
+        position: relative;
+        width: 104px;
+        height: 104px;
+        display: grid;
+        place-content: center;
+        text-align: center;
+      }
+      .gpa svg {
+        position: absolute;
+        inset: 0;
+        transform: rotate(-90deg);
+      }
+      .gpa circle {
+        fill: none;
+        stroke-width: 6;
+      }
+      .gpa strong {
+        font-size: 24px;
+        line-height: 1;
+        letter-spacing: -0.02em;
+      }
+      .gpa span {
+        font-family: var(--mono);
+        font-size: 10.5px;
+        color: var(--mfg);
+        margin-top: 4px;
+      }
+      @media (max-width: 560px) {
+        .edu {
+          grid-template-columns: auto 1fr;
+        }
+        .gpa {
+          grid-column: 2;
+          width: 88px;
+          height: 88px;
+        }
       }
 
       /* contact */
@@ -933,8 +1044,8 @@
           display: none;
         }
         #pipe .ml {
-          font-size: 21px;
-          transform: translateY(9px);
+          font-size: 17px;
+          transform: translateY(6px);
         }
       }
       @media (prefers-reduced-motion: reduce) {
@@ -946,6 +1057,47 @@
         ::after {
           animation: none !important;
           transition: none !important;
+        }
+      }
+      /* print: a clean light-theme CV, no chrome or diagram */
+      @media print {
+        :root,
+        :root[data-theme] {
+          --bg: #fff;
+          --fg: #000;
+          --acc: #2f5bea;
+          --line: #ccc;
+          --muted: #fff;
+          --mfg: #444;
+          --card: #fff;
+          --shadow: none;
+          color-scheme: light;
+        }
+        header.top,
+        .skip,
+        .cta,
+        .hero > div:last-child,
+        footer nav {
+          display: none !important;
+        }
+        .hero {
+          grid-template-columns: 1fr !important;
+          min-height: 0 !important;
+          padding: 0 !important;
+        }
+        .sec {
+          padding: 24px 0;
+        }
+        .rv {
+          opacity: 1 !important;
+          transform: none !important;
+        }
+        .case,
+        .edu,
+        .list > li,
+        .jobs > li,
+        .skills > div {
+          break-inside: avoid;
         }
       }
     </style>
@@ -1011,15 +1163,15 @@
                 height="96"
               />
               <p class="meta">
-                <span class="who">Debjyoti Bandopadhyay</span><br />Generative
-                AI Tech Lead · Bengaluru, India
+                <span class="who">Debjyoti Bandopadhyay</span><br />AI Engineer ·
+                Bengaluru, India
               </p>
             </div>
-            <h1>Generative AI <span class="dim">Tech Lead</span></h1>
+            <h1>AI Engineer <span class="dim">GenAI &amp; Agentic AI</span></h1>
             <p class="lead">
-              Software engineer with 5+ years of experience in Python and AWS,
-              currently leading a team that builds and operates LLM-based
-              applications in production — retrieval-augmented generation,
+              AI Engineer with 6+ years of experience in full-stack, Generative
+              AI and agentic AI projects — building and operating LLM
+              applications in production: retrieval-augmented generation,
               agentic workflows, evaluation and guardrails.
             </p>
             <div class="cta">
@@ -1028,11 +1180,11 @@
             </div>
             <div class="facts">
               <div>
-                <strong>5+ yrs</strong><span>Software engineering</span>
+                <strong>6+ yrs</strong><span>Engineering experience</span>
               </div>
               <div><strong>4</strong><span>Engineers led</span></div>
               <div>
-                <strong>2</strong><span>Production GenAI platforms</span>
+                <strong>3</strong><span>Production GenAI platforms</span>
               </div>
               <div><strong>AWS</strong><span>Primary cloud platform</span></div>
             </div>
@@ -1041,7 +1193,7 @@
             <div
               class="fig"
               role="img"
-              aria-label="Diagram of a retrieval pipeline: a question goes to keyword search, vector search and a knowledge graph; results are fused, reranked and passed to an LLM that returns a cited answer."
+              aria-label="Orbit diagram of my work: a LangGraph agent core on AWS Bedrock at the centre, with four platforms around it — compliance onboarding, legal AI, telecom invoice RAG and a healthcare suite of 12 clinical agents — each circled by dots for its capabilities, all inside a ring of guardrails, evaluation, audit and human sign-off."
             >
               <svg
                 id="pipe"
@@ -1050,8 +1202,8 @@
               ></svg>
             </div>
             <p class="figcap">
-              Hybrid retrieval architecture: keyword, vector and graph search,
-              fused and reranked before generation.
+              Four platforms orbiting one agent core. Each dot is a capability
+              from the case studies below — 12 of them clinical agents.
             </p>
           </div>
         </section>
@@ -1080,10 +1232,18 @@
           <ol class="jobs" id="timeline"></ol>
         </section>
 
+        <section class="sec" id="principles">
+          <div class="sh">
+            <h2>How I work</h2>
+            <p>Principles behind the systems I ship.</p>
+          </div>
+          <ul class="list" id="how"></ul>
+        </section>
+
         <section class="sec" id="work">
           <div class="sh">
             <h2>Selected work</h2>
-            <p>Two production GenAI platforms.</p>
+            <p>Production GenAI platforms and agent systems.</p>
           </div>
           <div>
             <article class="case">
@@ -1250,9 +1410,106 @@
               <ol class="feat" id="feat"></ol>
               <div id="projStack"></div>
             </article>
+
+            <article class="case">
+              <p class="meta">Case study · Telecom billing</p>
+              <h3>Telecom Invoice RAG</h3>
+              <blockquote>
+                Enterprises pay dozens of telecom carriers, and every carrier
+                formats its bills differently — reconciling them each month is
+                slow, manual work. This production RAG system brings invoices
+                from multiple vendors into one shape, so finance and procurement
+                teams can ask questions in plain language and get exact,
+                source-cited answers.
+              </blockquote>
+              <ol class="feat">
+                <li>
+                  <b>Multi-vendor ingestion.</b>
+                  <span>Digital and scanned invoices from different carriers are parsed with layout-aware extraction into one schema — account, billing period, line items, taxes and totals.</span>
+                </li>
+                <li>
+                  <b>Hybrid retrieval.</b>
+                  <span>Keyword search catches account numbers and charge codes, semantic search handles plain-language descriptions, and metadata filters narrow results by vendor, account and period.</span>
+                </li>
+                <li>
+                  <b>Exact numbers, not guesses.</b>
+                  <span>Totals and comparisons are computed from structured line items through tool calls, and the LLM explains the result — so figures are never made up.</span>
+                </li>
+                <li>
+                  <b>Source-cited answers.</b>
+                  <span>Every answer points back to the vendor, invoice and line it came from, so reviewers can check it in one click.</span>
+                </li>
+                <li>
+                  <b>Spend anomalies.</b>
+                  <span>Flags month-over-month spikes, duplicate charges and unexpected new fees, giving teams a head start on carrier disputes.</span>
+                </li>
+                <li>
+                  <b>Evaluation and guardrails.</b>
+                  <span>A golden question set per vendor is re-run whenever a new invoice format arrives, and account details are masked before they reach the model.</span>
+                </li>
+              </ol>
+              <p>
+                Adding a new carrier means mapping its invoice layout to the
+                shared schema — retrieval, answering and evaluation work
+                unchanged on top.
+              </p>
+              <ul class="tags">
+                <li>Python</li>
+                <li>FastAPI</li>
+                <li>LangChain</li>
+                <li>LangGraph</li>
+                <li>Amazon Bedrock</li>
+                <li>AWS Textract</li>
+                <li>OpenSearch</li>
+                <li>PostgreSQL</li>
+                <li>Docker</li>
+              </ul>
+            </article>
+
+            <article class="case">
+              <p class="meta">
+                Case study · Healthcare &amp; clinical research
+              </p>
+              <h3>Healthcare AI Agent Suite</h3>
+              <blockquote>
+                A suite of AI agents for patient care, clinical research and
+                clinic operations, built with LangChain and LangGraph on AWS.
+                Agents draft and flag; clinicians and staff review and sign off.
+              </blockquote>
+              <ol class="feat" id="agents"></ol>
+              <ul class="tags">
+                <li>Python</li>
+                <li>LangGraph</li>
+                <li>LangChain</li>
+                <li>AWS</li>
+              </ul>
+            </article>
             <div class="edu">
-              <b>Education</b><br />B.Tech, Computer Science and Engineering —
-              Brainware Group of Institutions (SDET), MAKAUT, 2021.
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2.5 9 2.5 12 0v-5"/><path d="M22 9v6"/></svg>
+              <div>
+                <p class="meta">
+                  <span>Education</span><span aria-hidden="true">·</span
+                  ><span><time datetime="2017">2017</time> – <time datetime="2021">2021</time></span>
+                </p>
+                <h3>B.Tech, Computer Science and Engineering</h3>
+                <p>Brainware Group of Institutions (SDET)</p>
+                <p class="uni">
+                  Maulana Abul Kalam Azad University of Technology, West Bengal
+                  (MAKAUT, WB) — formerly West Bengal University of Technology
+                  (WBUT)
+                </p>
+                <ul class="tags">
+                  <li>4-year program</li>
+                </ul>
+              </div>
+              <div class="gpa" role="img" aria-label="DGPA 8.71 out of 10">
+                <!-- ring length 2πr ≈ 289; filled to 87.1% -->
+                <svg viewBox="0 0 104 104" aria-hidden="true">
+                  <circle cx="52" cy="52" r="46" style="stroke:var(--line)" />
+                  <circle cx="52" cy="52" r="46" style="stroke:var(--acc)" stroke-linecap="round" stroke-dasharray="251.7 289" />
+                </svg>
+                <strong>8.71</strong><span>DGPA / 10</span>
+              </div>
             </div>
           </div>
         </section>
@@ -1401,11 +1658,16 @@
               "CI/CD",
               "Git",
               "JavaScript",
+              "TypeScript",
               "React",
+              "Next.js",
+              "Tailwind CSS",
+              "shadcn/ui",
               "Redux Toolkit",
               "Material UI",
             ],
           ],
+          ["Coding agents", ["Claude Code", "OpenCode", "OpenRouter"]],
         ];
         const jobs = [
           {
@@ -1455,7 +1717,7 @@
         const feats = [
           [
             "Legal research.",
-            "Search across laws, acts and case precedents in plain language — hybrid keyword, semantic and knowledge-graph retrieval returns answers with citations to the source.",
+            "Search across laws, acts and case precedents in plain language — hybrid keyword, semantic and knowledge-graph (Graph RAG) retrieval, fused with reciprocal rank fusion (RRF), returns answers with citations to the source.",
           ],
           [
             "Citation verification.",
@@ -1474,6 +1736,99 @@
             "Role-based access and audit logs protect client data, while guardrails and LLM-as-a-judge evaluation monitor answer quality.",
           ],
         ];
+        const agents = [
+          [
+            "Intake agent",
+            "Patient care",
+            "Answers inquiries 24/7, collects history and books consults.",
+          ],
+          [
+            "Scribe agent",
+            "Patient care",
+            "Drafts visit notes, orders and letters for clinician sign-off.",
+          ],
+          [
+            "Inbox triage agent",
+            "Patient care",
+            "Sorts patient messages, drafts replies and escalates urgent ones.",
+          ],
+          [
+            "Coding agent",
+            "Patient care",
+            "Suggests diagnosis and procedure codes.",
+          ],
+          [
+            "Follow-up agent",
+            "Patient care / research",
+            "Runs check-ins and surveys; flags safety signals to staff.",
+          ],
+          [
+            "Recruitment agent",
+            "Research",
+            "Pre-screens patients against study criteria.",
+          ],
+          [
+            "Study-build agent",
+            "Research",
+            "Turns a protocol into a draft study build for review.",
+          ],
+          [
+            "Safety agent",
+            "Research",
+            "Spots possible adverse events in notes and drafts reports.",
+          ],
+          [
+            "Monitoring agent",
+            "Research",
+            "Watches site and data risk signals for risk-based review.",
+          ],
+          [
+            "Study documents agent",
+            "Research",
+            "Files study documents and tracks versions and expiries.",
+          ],
+          [
+            "Scheduling agent",
+            "Clinic operations",
+            "Fills cancellations, balances rooms and sends reminders.",
+          ],
+          [
+            "Patient engagement agent",
+            "Clinic operations",
+            "Sends care-plan nudges, education and study reminders.",
+          ],
+        ];
+        document.getElementById("agents").innerHTML = agents
+          .map(([b, a, s]) => `<li><b>${b}.</b> <span>${a} — ${s}</span></li>`)
+          .join("");
+        const how = [
+          [
+            '<path d="M20 6 9 17l-5-5"/>',
+            "People sign off",
+            "AI drafts, flags and recommends; staff and clinicians approve every decision, with dual approvals and a full audit trail.",
+          ],
+          [
+            '<path d="M4 19h16"/><path d="M7 15V9"/><path d="M12 15V5"/><path d="M17 15v-3"/>',
+            "Measure before scaling",
+            "LLM-as-a-judge evaluation and guardrails watch answer quality in production, not just in a demo.",
+          ],
+          [
+            '<path d="M7 8h10M7 12h6"/><path d="M5 4h14v12l-4 4H5z"/>',
+            "Every answer cites its source",
+            "Retrieval returns citations, and each one is checked against the passage it came from.",
+          ],
+          [
+            '<rect x="3" y="4" width="18" height="6" rx="1.5"/><rect x="3" y="14" width="18" height="6" rx="1.5"/><path d="M7 7h.01M7 17h.01"/>',
+            "Built to operate",
+            "Infrastructure as code on AWS, with monitoring, data residency and role-based access from day one.",
+          ],
+        ];
+        document.getElementById("how").innerHTML = how
+          .map(
+            ([d, h, p]) =>
+              `<li>${ico(d)}<div><h3>${h}</h3><p>${p}</p></div></li>`,
+          )
+          .join("");
         const tags = (a) =>
           `<ul class="tags">${a.map((x) => `<li>${x}</li>`).join("")}</ul>`;
         const esc = (s) => s.replace(/&/g, "&amp;");
@@ -1499,6 +1854,10 @@
           "FastAPI",
           "LangGraph",
           "AWS Bedrock",
+          "Graph RAG",
+          "RRF",
+          "Reranking",
+          "Guardrails",
           "Qdrant",
           "OpenSearch",
           "Neo4j",
@@ -1506,19 +1865,44 @@
           "Docker",
         ]);
 
-        // Hero diagram: drawn with currentColor-style CSS variables so it follows the theme
-        const node = (x, y, w, label, sub, acc) =>
-          `<g><rect x="${x}" y="${y}" width="${w}" height="52" rx="6" style="fill:var(--card);stroke:${acc ? "var(--acc)" : "var(--line)"}" stroke-width="1.5" ${acc ? "" : 'stroke-dasharray="5 4"'}/><text x="${x + w / 2}" y="${y + 23}" class="ml" text-anchor="middle" style="fill:var(--fg)" font-size="14.5" font-weight="600" font-family="Geist Mono,monospace">${label}</text><text x="${x + w / 2}" y="${y + 41}" class="sl" text-anchor="middle" style="fill:var(--mfg)" font-size="11.5" font-family="Geist Mono,monospace">${sub}</text></g>`;
+        // Hero diagram: four platforms orbit one agent core; dots = capabilities listed in each case study
         const path = (d) =>
           `<path d="${d}" fill="none" style="stroke:var(--line)" stroke-width="1.5"/><path class="pulse" d="${d}" fill="none" style="stroke:var(--acc)" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="14 106"/>`;
+        const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+        const mono = 'font-family="Geist Mono,monospace"';
+        const label = (x, y, t, sub, size = 13) =>
+          `<text x="${x}" y="${y - 2}" class="ml" text-anchor="middle" style="fill:var(--fg)" font-size="${size}" font-weight="600" ${mono}>${t}</text><text x="${x}" y="${y + 13}" class="sl" text-anchor="middle" style="fill:var(--mfg)" font-size="10" ${mono}>${sub}</text>`;
+        const hubs = [
+          ["Compliance", "onboarding · KYC", 140, 116, 6],
+          ["Legal AI", "Graph RAG · RRF", 360, 116, 5],
+          ["Telecom", "invoice RAG", 140, 284, 6],
+          ["Healthcare", "12 agents", 360, 284, 12],
+        ];
+        const [rx, ry] = [70, 36];
+        const orbit = (cx, cy) =>
+          `M${cx + rx} ${cy}a${rx} ${ry} 0 1 1 ${-2 * rx} 0a${rx} ${ry} 0 1 1 ${2 * rx} 0`;
+        const dots = (cx, cy, n) =>
+          Array.from({ length: n }, (_, i) => {
+            const t = (i / n) * 2 * Math.PI;
+            return still
+              ? `<circle r="3" cx="${cx + rx * Math.cos(t)}" cy="${cy + ry * Math.sin(t)}" style="fill:var(--acc)"/>`
+              : `<circle r="3" style="fill:var(--acc)"><animateMotion dur="16s" begin="${(-16 * i) / n}s" repeatCount="indefinite" path="${orbit(cx, cy)}"/></circle>`;
+          }).join("");
+        const ring = "AWS · BEDROCK · LANGCHAIN · TOOLS · STATE · HUMAN-IN-THE-LOOP · ";
         document.getElementById("pipe").innerHTML = `
-${path("M250 74 C250 108 90 108 90 140")}${path("M250 74 L250 140")}${path("M250 74 C250 108 410 108 410 140")}
-${path("M90 192 C90 224 250 218 250 236")}${path("M250 192 L250 236")}${path("M410 192 C410 224 250 218 250 236")}
-${path("M250 288 L250 314")}
-${node(170, 22, 160, "Query", "natural language", 1)}
-${node(20, 140, 140, "Keyword", "BM25 · OpenSearch")}${node(180, 140, 140, "Semantic", "Vectors · Qdrant")}${node(340, 140, 140, "Graph", "Knowledge · Neo4j")}
-${node(160, 236, 180, "Fuse + rerank", "top-k evidence")}
-${node(130, 314, 240, "Answer", "cited · verified · guarded", 1)}`;
+<defs><path id="rim" d="M28 200a222 176 0 0 0 444 0"/><path id="halo" d="M250 134a66 66 0 1 1 0 132a66 66 0 1 1 0-132"/></defs>
+<ellipse cx="250" cy="200" rx="236" ry="190" fill="none" style="stroke:var(--line)" stroke-width="1"/>
+<ellipse class="drift" cx="250" cy="200" rx="236" ry="190" fill="none" style="stroke:var(--acc)" stroke-width="1.5" stroke-dasharray="2 10" opacity=".55"/>
+<text style="fill:var(--mfg)" font-size="9" letter-spacing="1" ${mono}><textPath href="#rim" startOffset="50%" text-anchor="middle">GUARDRAILS · EVALUATION · AUDIT · HUMAN SIGN-OFF</textPath></text>
+${hubs.map(([, , x, y]) => path(`M250 200 L${x} ${y}`)).join("")}
+<g class="spin"><circle cx="250" cy="200" r="54" fill="none" style="stroke:var(--line)" stroke-dasharray="3 5"/><text style="fill:var(--mfg)" font-size="8.5" ${mono}><textPath href="#halo" textLength="410" lengthAdjust="spacing">${ring}</textPath></text></g>
+<g class="pop core" style="--d:.45s"><circle cx="250" cy="200" r="42" style="fill:var(--card);stroke:var(--acc)" stroke-width="1.5"/>${label(250, 200, "LangGraph", "agent core")}</g>
+${hubs
+  .map(
+    ([t, sub, x, y, n], i) =>
+      `<path d="${orbit(x, y)}" fill="none" style="stroke:var(--line)" stroke-dasharray="2 4"/>${dots(x, y, n)}<g class="pop" style="--d:${0.65 + i * 0.15}s"><rect x="${x - 58}" y="${y - 21}" width="116" height="42" rx="21" style="fill:var(--card);stroke:var(--line)" stroke-width="1.5"/>${label(x, y, t, sub)}</g>`,
+  )
+  .join("")}`;
 
         // also copy the address, for visitors who don't use Gmail
         const mail = document.getElementById("mail");
@@ -1578,6 +1962,21 @@ ${node(130, 314, 240, "Answer", "cited · verified · guarded", 1)}`;
             requestAnimationFrame(tick);
           });
         }
+        // header nav: mark the section in view
+        const navLinks = [...document.querySelectorAll("header.top nav a")];
+        const spy = new IntersectionObserver(
+          (entries) =>
+            entries.forEach((e) => {
+              if (!e.isIntersecting) return;
+              navLinks.forEach((a) =>
+                a.getAttribute("href") === `#${e.target.id}`
+                  ? a.setAttribute("aria-current", "true")
+                  : a.removeAttribute("aria-current"),
+              );
+            }),
+          { rootMargin: "-45% 0px -50% 0px" },
+        );
+        document.querySelectorAll("main section[id]").forEach((el) => spy.observe(el));
         const root = document.documentElement;
         document.getElementById("theme").addEventListener("click", () => {
           const dark = root.dataset.theme
