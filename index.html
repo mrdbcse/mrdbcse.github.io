@@ -399,12 +399,88 @@
         .arch svg.arch-d {
           display: none;
         }
-        .arch svg.arch-m {
+        .arch-m {
           display: block;
-          min-width: 0;
-          max-width: 420px;
-          margin: 0 auto;
         }
+      }
+      .am-k {
+        font: 500 10.5px/1 var(--mono);
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--acc-2);
+        margin: 18px 0 8px;
+      }
+      .am-k:first-child {
+        margin-top: 0;
+      }
+      .am-chips {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+      }
+      .am-chips li {
+        font: 500 13px var(--sans);
+        padding: 4px 12px;
+        border-radius: 999px;
+        background: var(--soft);
+        color: var(--acc);
+      }
+      .am-chips.sm li {
+        font: 400 12px var(--sans);
+        padding: 3px 10px;
+        background: var(--bg);
+        color: var(--mfg);
+        border: 1px solid var(--line);
+      }
+      .am-core,
+      .am-card {
+        border-radius: 10px;
+        padding: 12px 14px;
+      }
+      .am-core {
+        background: var(--soft);
+        border: 1px solid var(--acc-2);
+      }
+      .am-core b {
+        display: block;
+        font: 400 18px/1.2 var(--serif);
+      }
+      .am-core > span {
+        display: block;
+        color: var(--mfg);
+        font-size: 13px;
+        margin: 2px 0 10px;
+      }
+      .am-card {
+        background: var(--bg);
+        border: 1px solid var(--line);
+      }
+      .am-card + .am-card {
+        margin-top: 8px;
+      }
+      .am-card b {
+        display: block;
+        font: 600 13.5px var(--sans);
+      }
+      .am-card span {
+        display: block;
+        color: var(--mfg);
+        font-size: 13px;
+        line-height: 1.5;
+        margin-top: 2px;
+      }
+      .am-band {
+        margin: 0;
+        padding: 10px 12px;
+        border: 1px dashed var(--line);
+        border-radius: 10px;
+        font: 500 11px/1.6 var(--mono);
+        letter-spacing: 0.03em;
+        color: var(--mfg);
+        text-align: center;
       }
       figure.arch figcaption {
         font-size: 13px;
@@ -1115,196 +1191,55 @@
                   (OIDC)
                 </text>
               </svg>
-              <svg
+              <div
                 class="arch-m"
-                viewBox="0 0 320 608"
                 role="img"
                 aria-label="Architecture of the enterprise client-lifecycle and compliance platform: CRM, onboarding, KYC/AML, operations, invoicing and credit modules sit on a FastAPI modular monolith with 620+ REST operations, permission-based access, Cognito JWT and If-Match concurrency. It connects to AI services (LangGraph agent with MCP tools, Bedrock verification reports, Textract extraction), data (PostgreSQL, Redis) and integrations (signature-verified Stripe and WhatsApp webhooks), all running on AWS ECS, RDS, S3 and Cognito with Terraform and GitHub Actions."
               >
-                <rect
-                  class="d-acc"
-                  x="8"
-                  y="8"
-                  width="96"
-                  height="34"
-                  rx="17"
-                />
-                <text class="d-t" x="56" y="29.5" text-anchor="middle">
-                  CRM
-                </text>
-                <rect
-                  class="d-acc"
-                  x="112"
-                  y="8"
-                  width="96"
-                  height="34"
-                  rx="17"
-                />
-                <text class="d-t" x="160" y="29.5" text-anchor="middle">
-                  Onboarding
-                </text>
-                <rect
-                  class="d-acc"
-                  x="216"
-                  y="8"
-                  width="96"
-                  height="34"
-                  rx="17"
-                />
-                <text class="d-t" x="264" y="29.5" text-anchor="middle">
-                  KYC/AML
-                </text>
-                <rect
-                  class="d-acc"
-                  x="8"
-                  y="50"
-                  width="96"
-                  height="34"
-                  rx="17"
-                />
-                <text class="d-t" x="56" y="71.5" text-anchor="middle">
-                  Operations
-                </text>
-                <rect
-                  class="d-acc"
-                  x="112"
-                  y="50"
-                  width="96"
-                  height="34"
-                  rx="17"
-                />
-                <text class="d-t" x="160" y="71.5" text-anchor="middle">
-                  Invoicing
-                </text>
-                <rect
-                  class="d-acc"
-                  x="216"
-                  y="50"
-                  width="96"
-                  height="34"
-                  rx="17"
-                />
-                <text class="d-t" x="264" y="71.5" text-anchor="middle">
-                  Credit
-                </text>
-                <path class="d-line" d="M56 84V108" />
-                <path class="d-flow" d="M56 84V108" />
-                <path class="d-line" d="M160 84V108" />
-                <path class="d-flow" d="M160 84V108" />
-                <path class="d-line" d="M264 84V108" />
-                <path class="d-flow" d="M264 84V108" />
-                <rect
-                  class="d-core"
-                  x="8"
-                  y="108"
-                  width="304"
-                  height="128"
-                  rx="12"
-                />
-                <text class="d-t big" x="24" y="136">
-                  FastAPI modular monolith
-                </text>
-                <text class="d-s" x="24" y="156">
-                  620+ versioned REST operations
-                </text>
-                <rect
-                  class="d-chip"
-                  x="24"
-                  y="170"
-                  width="140"
-                  height="24"
-                  rx="12"
-                />
-                <text class="d-s" x="94.0" y="186" text-anchor="middle">
-                  Permission-based access
-                </text>
-                <rect
-                  class="d-chip"
-                  x="170"
-                  y="170"
-                  width="80"
-                  height="24"
-                  rx="12"
-                />
-                <text class="d-s" x="210.0" y="186" text-anchor="middle">
-                  Cognito JWT
-                </text>
-                <rect
-                  class="d-chip"
-                  x="24"
-                  y="200"
-                  width="124"
-                  height="24"
-                  rx="12"
-                />
-                <text class="d-s" x="86.0" y="216" text-anchor="middle">
-                  If-Match + row locks
-                </text>
-                <path class="d-line" d="M16 236V490" />
-                <path class="d-flow" d="M16 236V490" />
-                <path class="d-line" d="M16 298H32" />
-                <rect
-                  class="d-box"
-                  x="32"
-                  y="256"
-                  width="280"
-                  height="84"
-                  rx="10"
-                />
-                <text class="d-t" x="48" y="280">AI services</text>
-                <text class="d-s" x="48" y="300">
-                  LangGraph agent with MCP tools
-                </text>
-                <text class="d-s" x="48" y="316">
-                  Bedrock verification reports
-                </text>
-                <text class="d-s" x="48" y="332">
-                  Textract document extraction
-                </text>
-                <path class="d-line" d="M16 394H32" />
-                <rect
-                  class="d-box"
-                  x="32"
-                  y="352"
-                  width="280"
-                  height="84"
-                  rx="10"
-                />
-                <text class="d-t" x="48" y="376">Data</text>
-                <text class="d-s" x="48" y="396">PostgreSQL</text>
-                <text class="d-s" x="48" y="412">Redis</text>
-                <text class="d-s" x="48" y="428">Permissions in SQL</text>
-                <path class="d-line" d="M16 490H32" />
-                <rect
-                  class="d-box"
-                  x="32"
-                  y="448"
-                  width="280"
-                  height="84"
-                  rx="10"
-                />
-                <text class="d-t" x="48" y="472">Integrations</text>
-                <text class="d-s" x="48" y="492">Stripe webhooks</text>
-                <text class="d-s" x="48" y="508">WhatsApp webhooks</text>
-                <text class="d-s" x="48" y="524">
-                  Signature-verified, idempotent
-                </text>
-                <path class="d-line" d="M160 532V548" />
-                <rect
-                  class="d-band"
-                  x="8"
-                  y="548"
-                  width="304"
-                  height="52"
-                  rx="10"
-                />
-                <text class="d-m" x="160" y="569" text-anchor="middle">
-                  AWS ECS · RDS · S3 · COGNITO
-                </text>
-                <text class="d-m" x="160" y="587" text-anchor="middle">
-                  TERRAFORM · GITHUB ACTIONS (OIDC)
-                </text>
-              </svg>
+                <p class="am-k">Business modules</p>
+                <ul class="am-chips">
+                  <li>CRM</li>
+                  <li>Onboarding</li>
+                  <li>KYC/AML</li>
+                  <li>Operations</li>
+                  <li>Invoicing</li>
+                  <li>Credit</li>
+                </ul>
+                <p class="am-k">Core</p>
+                <div class="am-core">
+                  <b>FastAPI modular monolith</b
+                  ><span>620+ versioned REST operations</span>
+                  <ul class="am-chips sm">
+                    <li>Permission-based access</li>
+                    <li>Cognito JWT</li>
+                    <li>If-Match + row locks</li>
+                  </ul>
+                </div>
+                <p class="am-k">Services</p>
+                <div class="am-card">
+                  <b>AI services</b
+                  ><span
+                    >LangGraph agent with MCP tools · Bedrock verification
+                    reports · Textract document extraction</span
+                  >
+                </div>
+                <div class="am-card">
+                  <b>Data</b
+                  ><span>PostgreSQL · Redis · Permissions in SQL</span>
+                </div>
+                <div class="am-card">
+                  <b>Integrations</b
+                  ><span
+                    >Stripe and WhatsApp webhooks, signature-verified and
+                    idempotent</span
+                  >
+                </div>
+                <p class="am-k">Runs on</p>
+                <p class="am-band">
+                  AWS ECS · RDS · S3 · Cognito · Terraform · GitHub Actions
+                  (OIDC)
+                </p>
+              </div>
             </div>
             <figcaption>
               Architecture of the platform in Key Projects: business modules on
