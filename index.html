@@ -8,7 +8,7 @@
     </title>
     <link
       rel="icon"
-      href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%231F3A5F'/><text x='16' y='22' font-size='15' font-family='Georgia,serif' fill='white' text-anchor='middle'>DB</text></svg>"
+      href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%23fafafa'/><text x='16' y='21.5' font-size='14' font-family='ui-monospace,monospace' font-weight='700' fill='%231d5fd6' text-anchor='middle'>DB</text></svg>"
     />
     <meta
       name="description"
@@ -16,7 +16,7 @@
     />
     <meta
       name="claude:search"
-      content="A minimal, editorial portfolio website for a tech lead in backend and AI engineering, built strictly from the resume. Visitors read a summary, a platform architecture diagram, core competencies, a four-role experience timeline, a key project, technical skills, education and contact links. Sticky sidebar with section navigation, warm paper palette with serif headings, light and dark themes with a toggle, and a clean print layout. Also called a developer portfolio, personal homepage or online resume."
+      content="A personal portfolio for a backend and AI tech lead, built strictly from the resume, in the style of a minimal developer notebook. Visitors read a greeting and summary, core competencies, a platform architecture figure, a four-role experience history, a key project, technical skills, education and contact links, with an on-this-page reading rail and progress. Geist and Geist Mono type on grainy paper, light and dark themes with a toggle. Also called a developer portfolio, personal homepage or online resume."
     />
     <link rel="canonical" href="https://mrdbcse.github.io/" />
     <meta property="og:type" content="profile" />
@@ -37,6 +37,7 @@
       content="Debjyoti Bandopadhyay, Tech Lead, with an architecture diagram of an enterprise client-lifecycle and compliance platform on FastAPI and AWS"
     />
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#fafafa" />
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -65,1193 +66,876 @@
           "API design",
           "Enterprise CRM",
           "KYC/AML compliance",
-          "Document intelligence",
-          "Workflow automation",
           "Python",
-          "TypeScript",
           "FastAPI",
-          "React",
           "PostgreSQL",
-
-          "Redis",
-          "LangChain",
           "LangGraph",
           "Amazon Bedrock",
-          "SQLAlchemy",
           "Terraform",
           "AWS"
         ]
       }
     </script>
+    <script>
+      // light or dark before first paint: the saved choice, else the system's
+      {
+        let t = null;
+        try {
+          t = localStorage.getItem("theme");
+        } catch (e) {}
+        if (t !== "light" && t !== "dark")
+          t = matchMedia("(prefers-color-scheme: dark)").matches
+            ? "dark"
+            : "light";
+        document.documentElement.dataset.theme = t;
+      }
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Inter+Tight:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
-    <script>
-      try {
-        const t = localStorage.getItem("theme");
-        if (t) document.documentElement.dataset.theme = t;
-      } catch (e) {}
-      document.documentElement.classList.add("js");
-    </script>
     <style>
-      /* VOICE: calm, senior, factual. RULE: every claim on this page comes from the resume — add nothing it doesn't say. */
+      /* RULE: every claim on this page comes from the resume — add nothing it doesn't say.
+         Resume sections (lead, comp, role bullets, stack, skills) are filled by build_resume.py; edit the resume, not this HTML.
+         THEME: after vishwas.dev (an AstroPaper-style notebook): Geist text, Geist Mono headings, 48rem column,
+         grain overlay, dashed links, wavy active nav, reading rail, back-to-top with progress. */
       :root {
-        --bg: #f5f3ee;
-        --panel: #fffdf9;
-        --fg: #15181d;
-        --mfg: #5b6371;
-        --line: #e2ddd2;
-        --acc: #1f3a5f;
-        --acc-2: #3d6aa3;
-        --soft: #e7ecf2;
-        --serif: "Newsreader", Georgia, serif;
-        --sans: "Inter Tight", system-ui, sans-serif;
-        --mono: "IBM Plex Mono", ui-monospace, monospace;
+        --background: #fafafa;
+        --foreground: #1a1a1a;
+        --accent: #1d5fd6;
+        --muted: #ededed;
+        --muted-foreground: #6e6e6e;
+        --border: #e3e3e3;
+        --bullets: #d1d5dc;
+        --font-body: "Geist", ui-sans-serif, system-ui, sans-serif;
+        --font-mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
         color-scheme: light;
       }
       :root[data-theme="dark"] {
-        --bg: #0e1115;
-        --panel: #141920;
-        --fg: #e7e9ec;
-        --mfg: #9aa3b0;
-        --line: #252c35;
-        --acc: #a9c4e8;
-        --acc-2: #6f9bd4;
-        --soft: #18222f;
+        --background: #1b1b1b;
+        --foreground: #d9d9d9;
+        --accent: #7aabff;
+        --muted: #2a2a2a;
+        --muted-foreground: #969696;
+        --border: #333;
+        --bullets: #4a5565;
         color-scheme: dark;
       }
-      @media (prefers-color-scheme: dark) {
-        :root:not([data-theme="light"]) {
-          --bg: #0e1115;
-          --panel: #141920;
-          --fg: #e7e9ec;
-          --mfg: #9aa3b0;
-          --line: #252c35;
-          --acc: #a9c4e8;
-          --acc-2: #6f9bd4;
-          --soft: #18222f;
-          color-scheme: dark;
-        }
-      }
       *,
-      *::before,
-      *::after {
+      ::before,
+      ::after {
         box-sizing: border-box;
+        border-color: var(--border);
       }
       html {
         scroll-behavior: smooth;
-        scroll-padding-top: 24px;
       }
       @media (prefers-reduced-motion: reduce) {
         html {
           scroll-behavior: auto;
         }
       }
+      :target {
+        scroll-margin-block: 1rem;
+      }
       body {
         margin: 0;
-        background: var(--bg);
-        color: var(--fg);
-        font: 400 16px/1.65 var(--sans);
+        min-height: 100svh;
+        display: flex;
+        flex-direction: column;
+        background: var(--background);
+        color: var(--foreground);
+        font: 400 16px/1.5 var(--font-body);
         -webkit-font-smoothing: antialiased;
-        transition:
-          background 0.25s,
-          color 0.25s;
+      }
+      h1,
+      h2,
+      h3,
+      h4 {
+        font-family: var(--font-mono);
+        margin: 0;
+        font-weight: inherit;
+        font-size: inherit;
+      }
+      p {
+        margin: 0;
+        line-height: 1.75;
+      }
+      ul,
+      ol {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+      }
+      svg {
+        display: block;
       }
       a {
         color: inherit;
+        text-decoration: none;
+      }
+      button {
+        font: inherit;
+        color: inherit;
+        background: none;
+        border: 0;
+        padding: 0;
+        cursor: pointer;
       }
       :focus-visible {
-        outline: 2px solid var(--acc-2);
-        outline-offset: 3px;
-        border-radius: 4px;
+        outline: 2px dashed color-mix(in oklab, var(--accent) 75%, transparent);
+        outline-offset: 2px;
+      }
+      ::selection {
+        background: color-mix(in oklab, var(--accent) 25%, transparent);
       }
       .skip {
         position: absolute;
         left: -999px;
-        top: 8px;
-        background: var(--fg);
-        color: var(--bg);
-        padding: 8px 12px;
-        border-radius: 6px;
-        z-index: 10;
       }
       .skip:focus {
-        left: 8px;
+        left: 12px;
+        top: 12px;
+        z-index: 200;
+        background: var(--background);
+        padding: 6px 10px;
       }
 
-      /* layout: sticky identity sidebar + reading column */
-      .shell {
-        max-width: 1180px;
-        margin: 0 auto;
-        display: grid;
-        grid-template-columns: 300px 1fr;
-        gap: 72px;
-        padding: 0 40px;
+      /* paper grain over everything */
+      .grain {
+        z-index: 100;
+        pointer-events: none;
+        mix-blend-mode: multiply;
+        opacity: 0.6;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .45 0 0 0 0 .45 0 0 0 .6 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+        background-size: 240px 240px;
+        position: fixed;
+        inset: 0;
       }
-      .side {
-        position: sticky;
-        top: 0;
-        height: 100vh;
-        padding: 56px 0 40px;
-        display: flex;
-        flex-direction: column;
-      }
-      .who img {
-        width: 72px;
-        height: 72px;
-        border-radius: 50%;
-        object-fit: cover;
-        border: 1px solid var(--line);
-      }
-      .name {
-        font: 500 30px/1.1 var(--serif);
-        letter-spacing: -0.01em;
-        margin: 18px 0 6px;
-      }
-      .role {
-        margin: 0;
-        color: var(--mfg);
-        font-size: 14.5px;
-      }
-      .side nav {
-        margin-top: 44px;
-        display: flex;
-        flex-direction: column;
-        gap: 2px;
-      }
-      .side nav a {
-        text-decoration: none;
-        color: var(--mfg);
-        font-size: 14.5px;
-        padding: 6px 0;
-        display: flex;
-        align-items: center;
-        gap: 12px;
-        transition: color 0.2s;
-      }
-      .side nav a::before {
-        content: "";
-        width: 18px;
-        height: 1px;
-        background: currentColor;
-        transition: width 0.25s;
-      }
-      .side nav a:hover,
-      .side nav a[aria-current="true"] {
-        color: var(--fg);
-      }
-      .side nav a[aria-current="true"]::before {
-        width: 36px;
-        background: var(--acc-2);
-      }
-      .side-foot {
-        margin-top: auto;
-        display: flex;
-        flex-direction: column;
-        gap: 10px;
-        font-size: 14px;
-      }
-      .side-foot a {
-        color: var(--mfg);
-        text-decoration: none;
-      }
-      .side-foot a:hover {
-        color: var(--fg);
-      }
-      .theme {
-        margin-top: 14px;
-        align-self: flex-start;
-        background: none;
-        border: 1px solid var(--line);
-        color: var(--mfg);
-        border-radius: 999px;
-        padding: 6px 14px 6px 10px;
-        font: 500 13px var(--sans);
-        display: inline-flex;
-        gap: 8px;
-        align-items: center;
-        cursor: pointer;
-      }
-      .theme:hover {
-        color: var(--fg);
-        border-color: var(--mfg);
+      [data-theme="dark"] .grain {
+        mix-blend-mode: screen;
+        opacity: 0.18;
       }
 
-      main {
-        padding: 56px 0 40px;
-        min-width: 0;
-      }
-      section {
-        padding: 72px 0;
-        border-top: 1px solid var(--line);
-      }
-      section.hero {
-        border-top: 0;
-        padding-top: 0;
-      }
-      .eyebrow,
-      .kicker {
-        font: 500 12px/1.5 var(--mono);
-        letter-spacing: 0.06em;
-        text-transform: uppercase;
-        color: var(--acc-2);
-        margin: 0 0 18px;
-      }
-      h1 {
-        font: 400 clamp(36px, 4.6vw, 56px) / 1.08 var(--serif);
-        letter-spacing: -0.02em;
-        margin: 0 0 26px;
-        text-wrap: balance;
-      }
-      h1 em {
-        color: var(--mfg);
-      }
-      h2 {
-        font: 400 34px/1.15 var(--serif);
-        letter-spacing: -0.015em;
-        margin: 0 0 32px;
-      }
-      .lead {
-        font-size: 17.5px;
-        color: var(--mfg);
-        max-width: 62ch;
-        margin: 0;
-      }
-      .cta {
-        display: flex;
-        gap: 12px;
-        flex-wrap: wrap;
-        margin: 32px 0 0;
-      }
-      .btn {
-        display: inline-flex;
-        align-items: center;
-        gap: 8px;
-        padding: 11px 20px;
-        border-radius: 999px;
-        border: 1px solid var(--line);
-        text-decoration: none;
-        font-weight: 500;
-        font-size: 15px;
-        transition:
-          border-color 0.2s,
-          background 0.2s,
-          transform 0.2s;
-      }
-      .btn:hover {
-        border-color: var(--mfg);
-      }
-      .btn.pri {
-        background: var(--acc);
-        color: var(--bg);
-        border-color: var(--acc);
-      }
-      .btn.pri:hover {
-        transform: translateY(-1px);
-      }
-
-      .facts {
-        display: grid;
-        grid-template-columns: repeat(3, 1fr);
-        margin: 48px 0 0;
-        border-top: 1px solid var(--line);
-        border-bottom: 1px solid var(--line);
-      }
-      .facts div {
-        padding: 18px 20px 18px 0;
-      }
-      .facts div + div {
-        padding-left: 20px;
-        border-left: 1px solid var(--line);
-      }
-      .facts dt {
-        font: 400 30px/1.1 var(--serif);
-      }
-      .facts dd {
-        margin: 4px 0 0;
-        color: var(--mfg);
-        font-size: 13.5px;
-      }
-
-      figure.arch {
-        margin: 40px 0 0;
-        padding: 24px 24px 14px;
-        background: var(--panel);
-        border: 1px solid var(--line);
-        border-radius: 14px;
-      }
-      .arch-scroll {
-        overflow-x: auto;
-      }
-      .arch svg {
+      .app-layout {
         width: 100%;
-        min-width: 560px;
-        height: auto;
-        display: block;
+        max-width: 48rem;
+        margin-inline: auto;
+        padding-inline: 1rem;
       }
-      .arch-m {
+
+      /* header */
+      .hdr {
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding-block: 1.5rem;
+        border-bottom: 1px solid var(--border);
+      }
+      .brand {
+        font: 600 1.5rem/1 var(--font-mono);
+        white-space: nowrap;
+      }
+      .menu {
+        display: flex;
+        align-items: center;
+        gap: 1.25rem;
+        font-family: var(--font-mono);
+      }
+      .menu a {
+        display: block;
+        padding: 0.25rem 0.5rem;
+        font-weight: 500;
+        transition: color 0.15s;
+      }
+      .menu a:hover,
+      .icon-btn:hover {
+        color: var(--accent);
+      }
+      .active-nav {
+        text-underline-offset: 8px;
+        text-decoration-line: underline;
+        text-decoration-style: wavy;
+        text-decoration-thickness: 2px;
+      }
+      .icon-btn {
+        display: grid;
+        place-items: center;
+        padding: 0.25rem;
+        transition: color 0.15s;
+      }
+      .icon-btn svg {
+        width: 22px;
+        height: 22px;
+      }
+      #theme-btn .moon,
+      [data-theme="dark"] #theme-btn .sun {
         display: none;
       }
-      @media (max-width: 640px) {
-        .arch svg.arch-d {
+      [data-theme="dark"] #theme-btn .moon {
+        display: block;
+      }
+      #menu-btn {
+        display: none;
+      }
+      @media (max-width: 639px) {
+        .brand {
+          font-size: 1.25rem;
+        }
+        .hdr {
+          padding-block: 1rem;
+          flex-wrap: wrap;
+        }
+        #menu-btn {
+          display: grid;
+        }
+        .menu {
           display: none;
+          width: 100%;
+          margin-top: 1rem;
+          justify-content: center;
+          flex-wrap: wrap;
+          gap: 0.5rem;
         }
-        .arch-m {
-          display: block;
+        .menu.open {
+          display: flex;
+        }
+        .menu a {
+          padding: 0.75rem 1rem;
         }
       }
-      .am-k {
-        font: 500 10.5px/1 var(--mono);
-        letter-spacing: 0.08em;
-        text-transform: uppercase;
-        color: var(--acc-2);
-        margin: 18px 0 8px;
+
+      /* hero */
+      .hero {
+        padding: 2rem 0 1.5rem;
+        border-bottom: 1px solid var(--border);
       }
-      .am-k:first-child {
+      .hero h1 {
+        display: inline-block;
+        margin: 2rem 0;
+        font-size: 3.75rem;
+        line-height: 1;
+        font-weight: 700;
+        letter-spacing: -0.025em;
+      }
+      .hero-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1.5rem;
+      }
+      .avatar {
+        flex: none;
+        width: 112px;
+        height: 112px;
+        border-radius: 50%;
+        object-fit: cover;
+        border: 1px solid var(--border);
+      }
+      @media (max-width: 639px) {
+        .hero-top {
+          flex-direction: column-reverse;
+          align-items: flex-start;
+          gap: 0;
+        }
+        .avatar {
+          width: 88px;
+          height: 88px;
+          margin-top: 0.5rem;
+        }
+      }
+      .meta {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        color: var(--muted-foreground);
+        font-family: var(--font-mono);
+        font-size: 0.875rem;
+      }
+      .meta svg {
+        width: 18px;
+        height: 18px;
+        flex: none;
+      }
+      .hero .meta {
+        margin-bottom: 1.25rem;
+        font-size: 1rem;
+      }
+      .find {
+        display: flex;
+        align-items: center;
+        margin-top: 1rem;
+      }
+      .find > span {
+        margin-right: 0.5rem;
+      }
+      .find a {
+        padding: 0.25rem;
+        transition:
+          color 0.15s,
+          rotate 0.15s;
+      }
+      .find a:hover {
+        color: var(--accent);
+        rotate: 6deg;
+      }
+      .find svg {
+        width: 22px;
+        height: 22px;
+      }
+      @media (max-width: 639px) {
+        .hero h1 {
+          font-size: 3rem;
+          margin: 1rem 0;
+        }
+      }
+
+      /* the article: prose sizes and rhythm */
+      main {
+        position: relative;
+        flex: 1;
+      }
+      .app-prose {
+        max-width: 65ch;
+        padding: 0.5rem 0 3rem;
+      }
+      .app-prose h2 {
+        margin: 2em 0 1.25rem;
+        font-size: 1.875rem;
+        line-height: 1.2;
+        font-weight: 700;
+        letter-spacing: -0.025em;
+      }
+      .app-prose a {
+        overflow-wrap: break-word;
+        text-decoration: underline dashed;
+        text-underline-offset: 4px;
+        font-weight: 500;
+        transition: color 0.15s;
+      }
+      .app-prose a:hover {
+        color: var(--accent);
+      }
+      .app-prose ul:not(.comp) {
+        list-style: disc;
+        padding-inline-start: 1.625em;
+        margin: 0.75em 0 0;
+      }
+      .app-prose ul:not(.comp) li {
+        padding-inline-start: 0.375em;
+        margin: 0.5em 0;
+        line-height: 1.75;
+      }
+      .app-prose ul:not(.comp) li::marker {
+        color: var(--bullets);
+      }
+      @media (max-width: 639px) {
+        .app-prose h2 {
+          font-size: 1.5rem;
+          line-height: 1.33;
+        }
+      }
+      .lead {
+        font-size: 1.0625rem;
+      }
+
+      .comp li {
+        display: inline;
+        line-height: 1.75;
+      }
+      .comp li:not(:last-child)::after {
+        content: "\00a0\00a0/";
+        color: var(--muted-foreground);
+        margin-right: 0.4em;
+      }
+
+      /* figures: dashed frame, numbered centred caption */
+      body {
+        counter-reset: fig;
+      }
+      .fig {
+        margin: 0;
+        counter-increment: fig;
+      }
+      .fig-frame {
+        border: 1px dashed var(--border);
+        border-radius: 0.375rem;
+        padding: 1.25rem;
+      }
+      .fig svg {
+        width: 100%;
+        height: auto;
+      }
+      .fig figcaption {
+        margin-top: 1.75em;
+        text-align: center;
+        font-size: 0.875rem;
+        line-height: 1.43;
+        opacity: 0.75;
+      }
+      .fig figcaption::before {
+        content: "Fig. " counter(fig) ". ";
+        font-weight: 600;
+      }
+      .f-box {
+        fill: none;
+        stroke: var(--foreground);
+        stroke-width: 1.5;
+      }
+      .f-core {
+        fill: color-mix(in oklab, var(--accent) 16%, transparent);
+        stroke: var(--accent);
+        stroke-width: 2;
+      }
+      .f-dash {
+        fill: none;
+        stroke: var(--muted-foreground);
+        stroke-width: 1;
+        stroke-dasharray: 4 4;
+      }
+      .f-line {
+        stroke: var(--foreground);
+        stroke-width: 1.5;
+        marker-end: url(#arr);
+      }
+      .f-t {
+        fill: var(--foreground);
+        font: 600 13.5px var(--font-mono);
+      }
+      .f-big {
+        fill: var(--foreground);
+        font: 700 17px var(--font-mono);
+        letter-spacing: -0.02em;
+      }
+      .f-s {
+        fill: var(--foreground);
+        font: 400 14px var(--font-body);
+      }
+      .f-i {
+        fill: var(--muted-foreground);
+        font: 400 13.5px var(--font-body);
+      }
+      .fig-m {
+        display: none;
+        margin: 0;
+      }
+      .fig-m dt {
+        font: 600 0.875rem var(--font-mono);
+        margin-top: 0.75rem;
+      }
+      .fig-m dt:first-child {
         margin-top: 0;
       }
-      .am-chips {
-        list-style: none;
+      .fig-m dd {
         margin: 0;
-        padding: 0;
-        display: flex;
-        flex-wrap: wrap;
-        gap: 6px;
+        line-height: 1.75;
       }
-      .am-chips li {
-        font: 500 13px var(--sans);
-        padding: 4px 12px;
-        border-radius: 999px;
-        background: var(--soft);
-        color: var(--acc);
-      }
-      .am-chips.sm li {
-        font: 400 12px var(--sans);
-        padding: 3px 10px;
-        background: var(--bg);
-        color: var(--mfg);
-        border: 1px solid var(--line);
-      }
-      .am-core,
-      .am-card {
-        border-radius: 10px;
-        padding: 12px 14px;
-      }
-      .am-core {
-        background: var(--soft);
-        border: 1px solid var(--acc-2);
-      }
-      .am-core b {
-        display: block;
-        font: 400 18px/1.2 var(--serif);
-      }
-      .am-core > span {
-        display: block;
-        color: var(--mfg);
-        font-size: 13px;
-        margin: 2px 0 10px;
-      }
-      .am-card {
-        background: var(--bg);
-        border: 1px solid var(--line);
-      }
-      .am-card + .am-card {
-        margin-top: 8px;
-      }
-      .am-card b {
-        display: block;
-        font: 600 13.5px var(--sans);
-      }
-      .am-card span {
-        display: block;
-        color: var(--mfg);
-        font-size: 13px;
-        line-height: 1.5;
-        margin-top: 2px;
-      }
-      .am-band {
-        margin: 0;
-        padding: 10px 12px;
-        border: 1px dashed var(--line);
-        border-radius: 10px;
-        font: 500 11px/1.6 var(--mono);
-        letter-spacing: 0.03em;
-        color: var(--mfg);
-        text-align: center;
-      }
-      figure.arch figcaption {
-        font-size: 13px;
-        color: var(--mfg);
-        margin-top: 10px;
-      }
-      .d-box,
-      .d-chip {
-        fill: var(--bg);
-        stroke: var(--line);
-      }
-      .d-acc {
-        fill: var(--soft);
-        stroke: var(--acc-2);
-        stroke-opacity: 0.5;
-      }
-      .d-core {
-        fill: var(--soft);
-        stroke: var(--acc-2);
-        stroke-width: 1.5;
-      }
-      .d-band {
-        fill: none;
-        stroke: var(--line);
-        stroke-dasharray: 3 4;
-      }
-      .d-line {
-        stroke: var(--line);
-        stroke-width: 1.5;
-        fill: none;
-      }
-      .d-flow {
-        stroke: var(--acc-2);
-        stroke-width: 2;
-        fill: none;
-        stroke-dasharray: 5 27;
-        animation: flow 1.8s linear infinite;
-      }
-      @keyframes flow {
-        to {
-          stroke-dashoffset: -32;
+      @media (max-width: 560px) {
+        .fig svg {
+          display: none;
+        }
+        .fig-m {
+          display: block;
+        }
+        .fig-frame {
+          padding: 1rem;
         }
       }
-      @media (prefers-reduced-motion: reduce) {
-        .d-flow {
-          animation: none;
-          stroke-dasharray: none;
-          stroke-opacity: 0.6;
-        }
+
+      /* experience items, set like the notes list */
+      .org {
+        font: 600 1.25rem/1.4 var(--font-mono);
+        letter-spacing: -0.02em;
       }
-      .d-t {
-        fill: var(--fg);
-        font: 600 12.5px var(--sans);
+      .org + .meta {
+        margin-top: 0.25rem;
       }
-      .d-t.big {
-        font: 400 17px var(--serif);
+      .item {
+        margin: 2.25rem 0;
       }
-      .d-s {
-        fill: var(--mfg);
-        font: 400 11.5px var(--sans);
+      .item h4 {
+        color: var(--accent);
+        font-size: 1.125rem;
+        line-height: 1.55;
+        font-weight: 500;
+        text-wrap: balance;
       }
-      .d-m {
-        fill: var(--mfg);
-        font: 500 10px var(--mono);
-        letter-spacing: 0.05em;
+      .item > .meta {
+        margin-top: 0.5rem;
+      }
+      .item > p {
+        margin-top: 0.25rem;
+      }
+      .stack {
+        margin-top: 0.75rem;
+        color: var(--muted-foreground);
+        line-height: 1.75;
+      }
+      .stack::before {
+        content: "Stack: ";
+        font-family: var(--font-mono);
+        color: var(--foreground);
+      }
+      .stack span + span::before {
+        content: ", ";
       }
 
-      /* competencies: ruled, numbered two-column list */
-      .comp {
-        list-style: none;
-        margin: 0;
-        padding: 0;
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        column-gap: 40px;
-        counter-reset: c;
-      }
-      .comp li {
-        counter-increment: c;
-        display: flex;
-        gap: 18px;
-        align-items: baseline;
-        padding: 15px 0;
-        border-bottom: 1px solid var(--line);
-        font-size: 16.5px;
-      }
-      .comp li::before {
-        content: counter(c, decimal-leading-zero);
-        font: 500 12px var(--mono);
-        color: var(--acc-2);
-      }
-
-      /* experience */
-      .company {
-        display: flex;
-        justify-content: space-between;
-        flex-wrap: wrap;
-        gap: 6px 20px;
-        align-items: baseline;
-        padding-bottom: 18px;
-        border-bottom: 1px solid var(--fg);
-      }
-      .company h3 {
-        font: 500 21px var(--serif);
-        margin: 0;
-      }
-      .company span {
-        color: var(--mfg);
-        font-size: 14px;
-      }
-      .role-item {
-        display: grid;
-        grid-template-columns: 170px 1fr;
-        gap: 28px;
-        padding: 30px 0;
-        border-bottom: 1px solid var(--line);
-      }
-      .when {
-        font: 400 12.5px/1.7 var(--mono);
-        color: var(--mfg);
-        padding-top: 5px;
-      }
-      .when .cur {
-        display: inline-block;
-        margin-top: 8px;
-        padding: 1px 9px;
-        border-radius: 999px;
-        background: var(--soft);
-        color: var(--acc);
-        font-size: 11px;
-        letter-spacing: 0.04em;
-        text-transform: uppercase;
-      }
-      .role-item h4 {
-        font: 600 18px/1.35 var(--sans);
-        margin: 0 0 10px;
-      }
-      .role-item ul {
-        margin: 0;
-        padding: 0;
-        list-style: none;
-      }
-      .role-item li {
-        position: relative;
-        padding-left: 20px;
-        color: var(--mfg);
-        margin: 7px 0;
-        font-size: 15.5px;
-      }
-      .role-item li::before {
-        content: "";
-        position: absolute;
-        left: 2px;
-        top: 0.78em;
-        width: 8px;
-        height: 1px;
-        background: var(--acc-2);
-      }
-
-      /* skills: definition rows */
+      /* skills, as a bordered prose table */
       .skills {
         margin: 0;
+        border: 1px solid var(--border);
+        font-size: 0.875rem;
+        line-height: 1.71;
       }
       .skills div {
         display: grid;
-        grid-template-columns: 220px 1fr;
-        gap: 24px;
-        padding: 16px 0;
-        border-bottom: 1px solid var(--line);
+        grid-template-columns: 13rem 1fr;
       }
-      .skills div:first-child {
-        border-top: 1px solid var(--line);
+      .skills div + div {
+        border-top: 1px solid var(--border);
       }
       .skills dt {
-        font-weight: 500;
+        padding: 0.5rem;
+        font-family: var(--font-mono);
+        font-weight: 600;
+        border-right: 1px solid var(--border);
       }
       .skills dd {
         margin: 0;
-        display: flex;
-        flex-wrap: wrap;
-        gap: 8px;
+        padding: 0.5rem;
       }
-      .skills dd span {
-        font: 400 13px var(--mono);
-        padding: 3px 11px;
-        border-radius: 999px;
-        background: var(--panel);
-        border: 1px solid var(--line);
+      .skills dd span + span::before {
+        content: ", ";
       }
-
-      .stack {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 8px;
-        margin-top: 16px;
-      }
-      .stack span {
-        font: 400 12.5px var(--mono);
-        padding: 3px 10px;
-        border-radius: 999px;
-        background: var(--panel);
-        border: 1px solid var(--line);
-      }
-      .edu {
-        display: grid;
-        grid-template-columns: 170px 1fr;
-        gap: 28px;
-      }
-      .edu h3 {
-        font: 600 18px var(--sans);
-        margin: 0 0 6px;
-      }
-      .edu p {
-        margin: 0;
-        color: var(--mfg);
-      }
-
-      .contact p.big {
-        font: 400 clamp(28px, 3.4vw, 40px) / 1.15 var(--serif);
-        letter-spacing: -0.015em;
-        margin: 0 0 28px;
-        max-width: 22ch;
-      }
-      footer {
-        padding: 28px 0 8px;
-        border-top: 1px solid var(--line);
-        color: var(--mfg);
-        font-size: 13.5px;
-      }
-
-      /* reveal on scroll, only when JS runs and motion is allowed */
-      @media (prefers-reduced-motion: no-preference) {
-        .js .rv {
-          opacity: 0;
-          transform: translateY(14px);
-          transition:
-            opacity 0.6s ease,
-            transform 0.6s ease;
-        }
-        .js .rv.in {
-          opacity: 1;
-          transform: none;
-        }
-      }
-
-      @media (max-width: 960px) {
-        .shell {
-          grid-template-columns: minmax(0, 1fr);
-          gap: 0;
-          padding: 0 22px;
-        }
-        .side {
-          position: sticky;
-          top: 0;
-          z-index: 5;
-          height: auto;
-          padding: 12px 0 0;
-          background: var(--bg);
-          border-bottom: 1px solid var(--line);
-        }
-        .who {
-          display: flex;
-          align-items: center;
-          gap: 12px;
-        }
-        .who img {
-          width: 40px;
-          height: 40px;
-        }
-        .name {
-          font-size: 20px;
-          margin: 0;
-        }
-        .role {
-          font-size: 13px;
-        }
-        .side nav {
-          flex-direction: row;
-          margin: 10px 0 0;
-          gap: 18px;
-          overflow-x: auto;
-          scrollbar-width: none;
-        }
-        .side nav a {
-          white-space: nowrap;
-          padding: 8px 0 10px;
-          border-bottom: 2px solid transparent;
-        }
-        .side nav a::before {
-          display: none;
-        }
-        .side nav a[aria-current="true"] {
-          border-bottom-color: var(--acc-2);
-        }
-        .side-foot {
-          display: none;
-        }
-        html {
-          scroll-padding-top: 120px;
-        }
-        main {
-          padding-top: 40px;
-        }
-        section {
-          padding: 52px 0;
-        }
-        .mob-theme {
-          display: inline-flex !important;
-        }
-      }
-      .mob-theme {
-        display: none;
-        position: absolute;
-        right: 0;
-        top: 14px;
-        margin: 0;
-      }
-      @media (max-width: 640px) {
-        .facts {
-          grid-template-columns: 1fr;
-        }
-        .facts div + div {
-          padding-left: 0;
-          border-left: 0;
-          border-top: 1px solid var(--line);
-        }
-        .comp {
-          grid-template-columns: 1fr;
-        }
-        .role-item,
-        .edu,
+      @media (max-width: 560px) {
         .skills div {
           grid-template-columns: 1fr;
-          gap: 6px;
         }
-        figure.arch {
-          padding: 16px 12px 10px;
+        .skills dt {
+          border-right: 0;
+          padding-bottom: 0;
+        }
+        .skills dd {
+          padding-top: 0;
         }
       }
 
-      /* print: a clean, light, single-column CV */
+      /* reading rail: on wide screens, beside the column */
+      .reading-rail {
+        display: none;
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        left: calc(100% + 2.5rem);
+        width: clamp(11rem, calc((100vw - 48rem) / 2 - 6rem), 16rem);
+        font-family: var(--font-mono);
+      }
+      @media (min-width: 75rem) {
+        .reading-rail {
+          display: block;
+        }
+        #btt {
+          display: none;
+        }
+      }
+      .rail-panel {
+        position: sticky;
+        top: 6rem;
+        display: flex;
+        flex-direction: column;
+        gap: 1.25rem;
+      }
+      .rail-title {
+        text-align: start;
+        font-size: 0.875rem;
+        line-height: 1.375;
+        font-weight: 600;
+        opacity: 0;
+        max-height: 0;
+        margin-bottom: -1.25rem;
+        overflow: hidden;
+        transform: translateY(8px);
+        transition:
+          opacity 0.4s,
+          transform 0.4s cubic-bezier(0.19, 1, 0.22, 1),
+          max-height 0.4s,
+          margin 0.4s;
+      }
+      .rail-title:hover {
+        color: var(--accent);
+      }
+      .reading-rail[data-show-title] .rail-title {
+        opacity: 1;
+        max-height: 15rem;
+        margin-bottom: 0;
+        transform: none;
+      }
+      .rail-label {
+        color: var(--muted-foreground);
+        font-size: 0.75rem;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        margin-bottom: 0.75rem;
+      }
+      .rail-list {
+        position: relative;
+        border-inline-start: 1px solid var(--border);
+      }
+      .rail-marker {
+        position: absolute;
+        top: 0;
+        inset-inline-start: -1px;
+        width: 2px;
+        height: var(--marker-h, 0px);
+        translate: 0 var(--marker-y, 0px);
+        background: var(--accent);
+        border-radius: 1px;
+        opacity: 0;
+        transition:
+          translate 0.3s cubic-bezier(0.2, 0.8, 0.2, 1),
+          height 0.3s cubic-bezier(0.2, 0.8, 0.2, 1),
+          opacity 0.2s;
+      }
+      .rail-marker[data-on] {
+        opacity: 1;
+      }
+      .rail-link {
+        display: block;
+        padding: 0.25rem 0 0.25rem 0.75rem;
+        font-size: 0.75rem;
+        line-height: 1.375;
+        color: var(--muted-foreground);
+        transition: color 0.2s;
+      }
+      .rail-link:hover,
+      .rail-link[data-active] {
+        color: var(--foreground);
+      }
+      .rail-progress {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        font-size: 0.875rem;
+      }
+      .rail-cells {
+        flex: 1;
+        display: grid;
+        grid-template-columns: repeat(20, 1fr);
+        gap: 2px;
+      }
+      .rail-cells span {
+        height: 0.5rem;
+        border-radius: 1px;
+        background: linear-gradient(
+          to right,
+          var(--accent) var(--fill, 0%),
+          var(--muted) var(--fill, 0%)
+        );
+      }
+      .rail-percent {
+        min-width: 3ch;
+        text-align: right;
+        font-variant-numeric: tabular-nums;
+      }
+      .rail-left {
+        color: var(--muted-foreground);
+        font-size: 0.75rem;
+        font-variant-numeric: tabular-nums;
+      }
+
+      /* back to top, with a progress ring, on narrower screens */
+      #btt {
+        position: fixed;
+        right: 2rem;
+        bottom: 2rem;
+        z-index: 50;
+        opacity: 0;
+        translate: 0 3.5rem;
+        transition:
+          opacity 0.5s,
+          translate 0.5s;
+        pointer-events: none;
+      }
+      #btt[data-show] {
+        opacity: 1;
+        translate: 0 0;
+        pointer-events: auto;
+      }
+      #btt button {
+        position: relative;
+        display: grid;
+        place-items: center;
+        width: 2.75rem;
+        height: 2.75rem;
+        border-radius: 50%;
+        background: var(--background);
+        box-shadow:
+          0 20px 25px -5px rgb(0 0 0 / 0.1),
+          0 8px 10px -6px rgb(0 0 0 / 0.1);
+      }
+      #btt .ring {
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        border-radius: 50%;
+        scale: 1.1;
+        background: conic-gradient(var(--accent) var(--p, 0%), transparent 0);
+      }
+      #btt svg {
+        width: 22px;
+        height: 22px;
+      }
+      @media (max-width: 767px) {
+        #btt {
+          right: 1rem;
+          bottom: 1rem;
+        }
+        #btt button {
+          width: 3.5rem;
+          height: 3.5rem;
+        }
+      }
+
+      /* footer */
+      .ftr {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.75rem 1.5rem;
+        padding-block: 1rem;
+        border-top: 1px solid var(--border);
+        color: var(--muted-foreground);
+        font-size: 0.875rem;
+      }
+      .ftr nav ul {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem 1.25rem;
+      }
+      .ftr a:hover {
+        color: var(--accent);
+      }
+      .ftr .find {
+        margin: 0;
+      }
+
       @media print {
         :root,
         :root[data-theme] {
-          --bg: #fff;
-          --panel: #fff;
-          --fg: #000;
-          --mfg: #333;
-          --line: #ccc;
-          --acc: #1f3a5f;
-          --acc-2: #1f3a5f;
+          --background: #fff;
+          --foreground: #000;
+          --accent: #000;
+          --muted-foreground: #444;
+          --border: #bbb;
           color-scheme: light;
         }
-        .shell {
-          display: block;
-          padding: 0;
-        }
-        .side {
-          position: static;
-          height: auto;
-          padding: 0 0 12px;
-        }
-        .side nav,
-        .theme,
-        .skip,
-        .cta,
-        figure.arch,
-        footer {
+        .grain,
+        header,
+        .reading-rail,
+        #btt,
+        .ftr,
+        .skip {
           display: none !important;
         }
-        .side-foot {
-          display: flex !important;
-          flex-direction: row;
-          gap: 16px;
-          margin-top: 8px;
+        .hero h1 {
+          font-size: 28pt;
+          margin: 0 0 8pt;
         }
-        main {
-          padding: 0;
+        .app-prose {
+          max-width: none;
         }
-        section {
-          padding: 18px 0;
-        }
-        .rv {
-          opacity: 1 !important;
-          transform: none !important;
-        }
-        .role-item,
-        .skills div {
+        .item,
+        .fig {
           break-inside: avoid;
         }
       }
     </style>
   </head>
   <body>
+    <div class="grain" aria-hidden="true"></div>
     <a class="skip" href="#main">Skip to content</a>
-    <div class="shell">
-      <aside class="side">
-        <div class="who">
-          <img
-            src="profile.jpg"
-            alt="Portrait of Debjyoti Bandopadhyay"
-            width="72"
-            height="72"
-          />
-          <div>
-            <p class="name">Debjyoti Bandopadhyay</p>
-            <p class="role">Tech Lead · Bengaluru, India</p>
-          </div>
-        </div>
+
+    <header class="app-layout">
+      <div class="hdr">
+        <a class="brand" href="#top">Debjyoti Bandopadhyay</a>
         <button
-          class="theme mob-theme"
-          type="button"
-          aria-label="Toggle dark mode"
+          id="menu-btn"
+          class="icon-btn"
+          aria-label="Open menu"
+          aria-expanded="false"
+          aria-controls="menu-items"
         >
-          <svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true">
-            <circle
-              cx="12"
-              cy="12"
-              r="9"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2"
-            />
-            <path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor" />
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 6h16M7 12h13M10 18h10" />
           </svg>
         </button>
-        <nav aria-label="Sections">
-          <a href="#about">About</a>
-          <a href="#expertise">Expertise</a>
-          <a href="#experience">Experience</a>
-          <a href="#projects">Projects</a>
-          <a href="#skills">Skills</a>
-          <a href="#education">Education</a>
-          <a href="#contact">Contact</a>
-        </nav>
-        <div class="side-foot">
+        <ul id="menu-items" class="menu">
+          <li><a href="#experience">Experience</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#contact">Contact</a></li>
+          <li>
+            <button id="theme-btn" class="icon-btn" type="button" aria-label="Switch to dark theme">
+              <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="4" />
+                <path d="M3 12h1m8-9v1m8 8h1m-9 8v1M5.6 5.6l.7.7m12.1-.7-.7.7m0 11.4.7.7m-12.1-.7-.7.7" />
+              </svg>
+              <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 3h.393a7.5 7.5 0 0 0 7.92 12.446A9 9 0 1 1 12 2.992z" />
+              </svg>
+            </button>
+          </li>
+        </ul>
+      </div>
+    </header>
+
+    <main id="main" class="app-layout">
+      <section class="hero" id="top">
+        <div class="hero-top">
+          <h1>Hi, I'm Debjyoti.</h1>
+          <img class="avatar" src="profile.jpg" alt="Debjyoti Bandopadhyay" width="112" height="112" />
+        </div>
+        <div class="meta">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 9a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13a20 20 0 0 0 18 0" />
+          </svg>
+          <span>Tech Lead · B4b Technologies · Bengaluru, India</span>
+        </div>
+        <p class="lead">
+            Backend-focused software engineer with 5+ years of progressive experience building enterprise applications, currently leading backend engineering as Tech Lead for a platform spanning customer lifecycle management, compliance and business operations, running on AWS (ECS, RDS, Bedrock, EventBridge) with Terraform. Experienced in CRM and onboarding workflows, KYC/AML and document processing, and permission-aware API design with a strong focus on data integrity, auditability and reliable integrations. Leads delivery of AI-powered capabilities, including background verification, due-diligence reporting, document intelligence and agent-assisted business workflows.
+          </p>
+        <div class="find">
+          <span>Find me on:</span>
           <a
             class="js-mail"
             href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=mr.db.cse@gmail.com"
             target="_blank"
             rel="noopener"
-            ><span aria-live="polite">mr.db.cse@gmail.com</span></a
-          >
+            title="Email mr.db.cse@gmail.com"
+            aria-label="Email"
+            ><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M3 7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+              <path d="m3 7 9 6 9-6" /></svg
+          ></a>
           <a
             href="https://www.linkedin.com/in/mrdbcse"
             target="_blank"
             rel="noopener"
-            >linkedin.com/in/mrdbcse</a
-          >
-          <button class="theme" type="button" aria-label="Toggle dark mode">
-            <svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true">
-              <circle
-                cx="12"
-                cy="12"
-                r="9"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2"
-              />
-              <path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor" />
-            </svg>
-            Theme
-          </button>
+            title="LinkedIn"
+            aria-label="LinkedIn"
+            ><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M8 11v5M8 8v.01M12 16v-5M16 16v-3a2 2 0 1 0-4 0" />
+              <path d="M3 7a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4v10a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4z" /></svg
+          ></a>
         </div>
-      </aside>
+      </section>
 
-      <main id="main">
-        <section class="hero" id="about">
-          <p class="eyebrow">
-            Backend Engineering · Enterprise Platforms · AI-Powered Applications
-          </p>
-          <h1>
-            Backend systems for enterprise platforms,
-            <em>and the AI workflows built on them.</em>
-          </h1>
-          <p class="lead">
-            Backend-focused software engineer with 5+ years of progressive
-            experience building enterprise applications, currently leading
-            backend engineering as Tech Lead for a platform spanning customer
-            lifecycle management, compliance and business operations.
-            Experienced in CRM and onboarding workflows, KYC/AML and document
-            processing, and permission-aware API design with a strong focus on
-            data integrity, auditability and reliable integrations. Leads
-            delivery of AI-powered capabilities, including background
-            verification, due-diligence reporting, document intelligence and
-            agent-assisted business workflows.
-          </p>
-          <div class="cta">
-            <a
-              class="btn pri js-mail"
-              href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=mr.db.cse@gmail.com"
-              target="_blank"
-              rel="noopener"
-              ><span aria-live="polite">Email me</span></a
-            >
-            <a class="btn" href="#experience">View experience</a>
-          </div>
-          <dl class="facts">
-            <div>
-              <dt>5+ years</dt>
-              <dd>Professional software engineering</dd>
-            </div>
-            <div>
-              <dt>KYC/AML</dt>
-              <dd>Compliance and onboarding workflows</dd>
-            </div>
-            <div>
-              <dt>4 roles</dt>
-              <dd>Trainee to Tech Lead, one company</dd>
-            </div>
-          </dl>
-          <figure class="arch rv">
-            <div class="arch-scroll">
-              <svg
-                class="arch-d"
-                viewBox="0 0 640 324"
-                role="img"
-                aria-label="Architecture of the enterprise client-lifecycle and compliance platform: CRM, onboarding, KYC/AML, operations, invoicing and credit modules sit on a FastAPI modular monolith with 620+ REST operations, permission-based access, Cognito JWT and If-Match concurrency. It connects to AI services (LangGraph agent with MCP tools, Bedrock verification reports, Textract extraction), data (PostgreSQL, Redis) and integrations (signature-verified Stripe and WhatsApp webhooks), all running on AWS ECS, RDS, S3 and Cognito with Terraform and GitHub Actions."
-              >
-                <rect
-                  class="d-core"
-                  x="12"
-                  y="86"
-                  width="616"
-                  height="64"
-                  rx="12"
-                />
-                <text class="d-t big" x="28" y="113">
-                  FastAPI modular monolith
-                </text>
-                <text class="d-s" x="28" y="133">
-                  620+ versioned REST operations
-                </text>
-                <rect
-                  class="d-acc"
-                  x="12"
-                  y="20"
-                  width="96"
-                  height="34"
-                  rx="17"
-                />
-                <text class="d-t" x="60" y="41.5" text-anchor="middle">
-                  CRM
-                </text>
-                <path class="d-line" d="M60 54V86" />
-                <path class="d-flow" d="M60 54V86" />
-                <rect
-                  class="d-acc"
-                  x="116"
-                  y="20"
-                  width="96"
-                  height="34"
-                  rx="17"
-                />
-                <text class="d-t" x="164" y="41.5" text-anchor="middle">
-                  Onboarding
-                </text>
-                <path class="d-line" d="M164 54V86" />
-                <path class="d-flow" d="M164 54V86" />
-                <rect
-                  class="d-acc"
-                  x="220"
-                  y="20"
-                  width="96"
-                  height="34"
-                  rx="17"
-                />
-                <text class="d-t" x="268" y="41.5" text-anchor="middle">
-                  KYC/AML
-                </text>
-                <path class="d-line" d="M268 54V86" />
-                <path class="d-flow" d="M268 54V86" />
-                <rect
-                  class="d-acc"
-                  x="324"
-                  y="20"
-                  width="96"
-                  height="34"
-                  rx="17"
-                />
-                <text class="d-t" x="372" y="41.5" text-anchor="middle">
-                  Operations
-                </text>
-                <path class="d-line" d="M372 54V86" />
-                <path class="d-flow" d="M372 54V86" />
-                <rect
-                  class="d-acc"
-                  x="428"
-                  y="20"
-                  width="96"
-                  height="34"
-                  rx="17"
-                />
-                <text class="d-t" x="476" y="41.5" text-anchor="middle">
-                  Invoicing
-                </text>
-                <path class="d-line" d="M476 54V86" />
-                <path class="d-flow" d="M476 54V86" />
-                <rect
-                  class="d-acc"
-                  x="532"
-                  y="20"
-                  width="96"
-                  height="34"
-                  rx="17"
-                />
-                <text class="d-t" x="580" y="41.5" text-anchor="middle">
-                  Credit
-                </text>
-                <path class="d-line" d="M580 54V86" />
-                <path class="d-flow" d="M580 54V86" />
-                <rect
-                  class="d-chip"
-                  x="258"
-                  y="104"
-                  width="140"
-                  height="26"
-                  rx="13"
-                />
-                <text class="d-s" x="328.0" y="121" text-anchor="middle">
-                  Permission-based access
-                </text>
-                <rect
-                  class="d-chip"
-                  x="404"
-                  y="104"
-                  width="80"
-                  height="26"
-                  rx="13"
-                />
-                <text class="d-s" x="444.0" y="121" text-anchor="middle">
-                  Cognito JWT
-                </text>
-                <rect
-                  class="d-chip"
-                  x="490"
-                  y="104"
-                  width="124"
-                  height="26"
-                  rx="13"
-                />
-                <text class="d-s" x="552.0" y="121" text-anchor="middle">
-                  If-Match + row locks
-                </text>
-                <path class="d-line" d="M140.0 150V182" />
-                <path class="d-flow" d="M140.0 150V182" />
-                <path class="d-line" d="M140.0 266V284" />
-                <rect
-                  class="d-box"
-                  x="12"
-                  y="182"
-                  width="256"
-                  height="84"
-                  rx="10"
-                />
-                <text class="d-t" x="28" y="206">AI services</text>
-                <text class="d-s" x="28" y="226">
-                  LangGraph agent with MCP tools
-                </text>
-                <text class="d-s" x="28" y="242">
-                  Bedrock verification reports
-                </text>
-                <text class="d-s" x="28" y="258">
-                  Textract document extraction
-                </text>
-                <path class="d-line" d="M354.0 150V182" />
-                <path class="d-flow" d="M354.0 150V182" />
-                <path class="d-line" d="M354.0 266V284" />
-                <rect
-                  class="d-box"
-                  x="280"
-                  y="182"
-                  width="148"
-                  height="84"
-                  rx="10"
-                />
-                <text class="d-t" x="296" y="206">Data</text>
-                <text class="d-s" x="296" y="226">PostgreSQL</text>
-                <text class="d-s" x="296" y="242">Redis</text>
-                <text class="d-s" x="296" y="258">Permissions in SQL</text>
-                <path class="d-line" d="M534.0 150V182" />
-                <path class="d-flow" d="M534.0 150V182" />
-                <path class="d-line" d="M534.0 266V284" />
-                <rect
-                  class="d-box"
-                  x="440"
-                  y="182"
-                  width="188"
-                  height="84"
-                  rx="10"
-                />
-                <text class="d-t" x="456" y="206">Integrations</text>
-                <text class="d-s" x="456" y="226">Stripe webhooks</text>
-                <text class="d-s" x="456" y="242">WhatsApp webhooks</text>
-                <text class="d-s" x="456" y="258">
-                  Signature-verified, idempotent
-                </text>
-                <rect
-                  class="d-band"
-                  x="12"
-                  y="284"
-                  width="616"
-                  height="36"
-                  rx="10"
-                />
-                <text class="d-m" x="320" y="306" text-anchor="middle">
-                  AWS ECS · RDS · S3 · COGNITO · TERRAFORM · GITHUB ACTIONS
-                  (OIDC)
-                </text>
-              </svg>
-              <div
-                class="arch-m"
-                role="img"
-                aria-label="Architecture of the enterprise client-lifecycle and compliance platform: CRM, onboarding, KYC/AML, operations, invoicing and credit modules sit on a FastAPI modular monolith with 620+ REST operations, permission-based access, Cognito JWT and If-Match concurrency. It connects to AI services (LangGraph agent with MCP tools, Bedrock verification reports, Textract extraction), data (PostgreSQL, Redis) and integrations (signature-verified Stripe and WhatsApp webhooks), all running on AWS ECS, RDS, S3 and Cognito with Terraform and GitHub Actions."
-              >
-                <p class="am-k">Business modules</p>
-                <ul class="am-chips">
-                  <li>CRM</li>
-                  <li>Onboarding</li>
-                  <li>KYC/AML</li>
-                  <li>Operations</li>
-                  <li>Invoicing</li>
-                  <li>Credit</li>
-                </ul>
-                <p class="am-k">Core</p>
-                <div class="am-core">
-                  <b>FastAPI modular monolith</b
-                  ><span>620+ versioned REST operations</span>
-                  <ul class="am-chips sm">
-                    <li>Permission-based access</li>
-                    <li>Cognito JWT</li>
-                    <li>If-Match + row locks</li>
-                  </ul>
-                </div>
-                <p class="am-k">Services</p>
-                <div class="am-card">
-                  <b>AI services</b
-                  ><span
-                    >LangGraph agent with MCP tools · Bedrock verification
-                    reports · Textract document extraction</span
-                  >
-                </div>
-                <div class="am-card">
-                  <b>Data</b
-                  ><span>PostgreSQL · Redis · Permissions in SQL</span>
-                </div>
-                <div class="am-card">
-                  <b>Integrations</b
-                  ><span
-                    >Stripe and WhatsApp webhooks, signature-verified and
-                    idempotent</span
-                  >
-                </div>
-                <p class="am-k">Runs on</p>
-                <p class="am-band">
-                  AWS ECS · RDS · S3 · Cognito · Terraform · GitHub Actions
-                  (OIDC)
-                </p>
-              </div>
-            </div>
-            <figcaption>
-              Architecture of the platform in Key Projects: business modules on
-              one FastAPI core, with AI services, data and integrations on AWS.
-            </figcaption>
-          </figure>
-        </section>
-
-        <section id="expertise" class="rv">
-          <p class="kicker">Expertise</p>
-          <h2>Core competencies</h2>
-          <ul class="comp">
+      <article id="article" class="app-prose">
+        <h2 id="competencies">Core competencies</h2>
+        <ul class="comp">
             <li>Backend Architecture</li>
             <li>API Design</li>
             <li>Enterprise CRM</li>
@@ -1261,225 +945,233 @@
             <li>Workflow Automation</li>
             <li>Access Control &amp; Auditability</li>
             <li>AI Integrations</li>
+            <li>AWS &amp; Terraform</li>
+            <li>Event-Driven Integrations</li>
             <li>Code Review &amp; Technical Leadership</li>
           </ul>
-        </section>
 
-        <section id="experience">
-          <p class="kicker">Experience</p>
-          <h2>Professional experience</h2>
-          <div class="company rv">
-            <h3>B4b Technologies Pvt Ltd</h3>
-            <span>Kolkata, India · Apr 2021 – Present</span>
+        <h2 id="architecture">Architecture</h2>
+        <figure class="fig">
+          <div class="fig-frame">
+            <svg
+              viewBox="0 0 720 360"
+              role="img"
+              aria-label="Architecture: staff, customers and partners reach a FastAPI modular monolith on ECS through ALB, ACM and Cognito. The core connects to AI (Bedrock, LangGraph agent with MCP, Textract, OpenRouter), data (RDS PostgreSQL, S3, DynamoDB, Secrets Manager), events (EventBridge, Step Functions, SQS with a dead-letter queue to Lambda, EventBridge Scheduler) and integrations (Stripe, WhatsApp Cloud API, SharePoint via Microsoft Graph, SES). Delivered with Terraform, ECR, GitHub Actions OIDC and CloudWatch."
+            >
+              <defs>
+                <marker id="arr" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto">
+                  <path d="M0 0L8 4L0 8z" fill="currentColor" />
+                </marker>
+              </defs>
+              <g style="color: var(--foreground)">
+                <rect class="f-box" x="2" y="2" width="464" height="40" rx="2" />
+                <text class="f-i" x="16" y="27">Clients</text>
+                <text class="f-s" x="96" y="27">Staff · Customers · Partners</text>
+                <rect class="f-box" x="488" y="2" width="230" height="40" rx="2" />
+                <text class="f-s" x="603" y="27" text-anchor="middle">ALB · ACM · Cognito</text>
+                <line class="f-line" x1="234" y1="42" x2="234" y2="77" />
+                <line class="f-line" x1="603" y1="42" x2="603" y2="77" />
+
+                <rect class="f-core" x="2" y="80" width="716" height="70" rx="2" />
+                <text class="f-big" x="18" y="109">FastAPI modular monolith on ECS</text>
+                <text class="f-i" x="18" y="132">600+ REST endpoints · Redis sidecar · permission-based access · If-Match versioning with row locks</text>
+
+                <line class="f-line" x1="90" y1="150" x2="90" y2="185" />
+                <line class="f-line" x1="270" y1="150" x2="270" y2="185" />
+                <line class="f-line" x1="450" y1="150" x2="450" y2="185" />
+                <line class="f-line" x1="630" y1="150" x2="630" y2="185" />
+
+                <rect class="f-box" x="2" y="188" width="170" height="118" rx="2" />
+                <text class="f-t" x="14" y="210">AI</text>
+                <text class="f-s" x="14" y="232">Bedrock (Claude)</text>
+                <text class="f-s" x="14" y="252">LangGraph agent, MCP</text>
+                <text class="f-s" x="14" y="272">Textract AnalyzeID</text>
+                <text class="f-s" x="14" y="292">OpenRouter risk rating</text>
+
+                <rect class="f-box" x="184" y="188" width="170" height="118" rx="2" />
+                <text class="f-t" x="196" y="210">Data</text>
+                <text class="f-s" x="196" y="232">RDS PostgreSQL</text>
+                <text class="f-s" x="196" y="252">S3</text>
+                <text class="f-s" x="196" y="272">DynamoDB ledger</text>
+                <text class="f-s" x="196" y="292">Secrets Manager</text>
+
+                <rect class="f-box" x="366" y="188" width="170" height="118" rx="2" />
+                <text class="f-t" x="378" y="210">Events</text>
+                <text class="f-s" x="378" y="232">EventBridge rules</text>
+                <text class="f-s" x="378" y="252">Step Functions</text>
+                <text class="f-s" x="378" y="272">SQS with DLQ, Lambda</text>
+                <text class="f-s" x="378" y="292">EventBridge Scheduler</text>
+
+                <rect class="f-box" x="548" y="188" width="170" height="118" rx="2" />
+                <text class="f-t" x="560" y="210">Integrations</text>
+                <text class="f-s" x="560" y="232">Stripe</text>
+                <text class="f-s" x="560" y="252">WhatsApp Cloud API</text>
+                <text class="f-s" x="560" y="272">SharePoint (Graph)</text>
+                <text class="f-s" x="560" y="292">SES v2</text>
+
+                <rect class="f-dash" x="2" y="322" width="716" height="34" rx="2" />
+                <text class="f-i" x="360" y="344" text-anchor="middle">Delivered with Terraform, ECR, GitHub Actions (OIDC) and CloudWatch</text>
+              </g>
+            </svg>
+            <dl class="fig-m">
+              <dt>Clients</dt>
+              <dd>Staff, customers and partners, through ALB, ACM and Cognito</dd>
+              <dt>Core</dt>
+              <dd>FastAPI modular monolith on ECS: 600+ REST endpoints, Redis sidecar, permission-based access, If-Match versioning with row locks</dd>
+              <dt>AI</dt>
+              <dd>Bedrock (Claude), LangGraph agent with MCP, Textract AnalyzeID, OpenRouter risk rating</dd>
+              <dt>Data</dt>
+              <dd>RDS PostgreSQL, S3, DynamoDB ledger, Secrets Manager</dd>
+              <dt>Events</dt>
+              <dd>EventBridge rules, Step Functions, SQS with DLQ to Lambda, EventBridge Scheduler</dd>
+              <dt>Integrations</dt>
+              <dd>Stripe, WhatsApp Cloud API, SharePoint (Graph), SES v2</dd>
+              <dt>Delivery</dt>
+              <dd>Terraform, ECR, GitHub Actions (OIDC), CloudWatch</dd>
+            </dl>
           </div>
+          <figcaption>
+            The platform described under Key project, as built and run on AWS.
+          </figcaption>
+        </figure>
 
-          <article class="role-item rv">
-            <div class="when">
-              01 Dec 2024 –<br />Present<br /><span class="cur">Current</span>
-            </div>
-            <div>
+        <h2 id="experience">Experience</h2>
+        <p class="org">B4b Technologies Pvt Ltd</p>
+        <div class="meta">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M9 11a3 3 0 1 0 6 0 3 3 0 0 0-6 0" />
+            <path d="M17.657 16.657 13.414 20.9a2 2 0 0 1-2.827 0l-4.244-4.243a8 8 0 1 1 11.314 0z" />
+          </svg>
+          <span>Kolkata, India · Apr 2021 – Present</span>
+        </div>
+          <div class="item">
               <h4>Tech Lead</h4>
               <ul>
                 <li>
-                  Lead backend engineering for an enterprise platform supporting
-                  customer lifecycle management, corporate services, compliance
-                  and business operations.
+                  Lead backend architecture and code reviews for an enterprise platform of 600+ REST endpoints covering compliance, KYC, CRM, invoicing, operations and a partner portal, running as containers on AWS ECS (EC2 capacity provider, Auto Scaling Group) with ECR, ALB and ACM.
                 </li>
                 <li>
-                  Drive technical design and implementation across CRM,
-                  pre-sales, customer onboarding, KYC/AML, document processing,
-                  finance and operational workflows.
+                  Built repeatable environments in Terraform with S3 remote state (VPC, subnets, NAT Gateway, security groups, IAM), with RDS PostgreSQL in private subnets and the master password rotated every 7 days through Secrets Manager.
                 </li>
                 <li>
-                  Lead development of AI-powered background verification,
-                  due-diligence reporting, document intelligence and
-                  agent-assisted business workflows using LangGraph and
-                  LangChain on Amazon Bedrock, with Textract-based document
-                  extraction and citation-checked, schema-validated reports.
+                  Automated recovery from password rotation: EventBridge (RotationSucceeded) starts a Step Functions SDK integration, with no Lambda, that redeploys the ECS service so new database connections stop failing.
                 </li>
                 <li>
-                  Design permission-aware FastAPI services and backend workflows
-                  with an emphasis on data integrity, access control,
-                  auditability and reliable integrations.
+                  Designed an event-driven, idempotent S3-to-SharePoint document sync: S3 events to EventBridge to SQS (with a dead-letter queue) to Lambda, a DynamoDB ledger, EventBridge Scheduler retries and CloudWatch alarms.
                 </li>
                 <li>
-                  Own architectural decisions and code reviews, resolve complex
-                  technical problems and drive engineering improvements across
-                  backend services.
+                  Lead AI due diligence on Amazon Bedrock (Claude via LangChain): PEP and adverse-media screening, profile summaries and case screenings, with live web research through the TinyFish hosted MCP server under a tool allow-list and its output treated as untrusted.
                 </li>
                 <li>
-                  Coordinate technical execution across interconnected business
-                  modules, translating business requirements into maintainable
-                  backend solutions.
+                  Built an internal LangGraph agent that queries data and documents only within the caller&#39;s access scope, through MCP servers for read-only PostgreSQL and SharePoint.
+                </li>
+                <li>
+                  Added customer risk scoring through the OpenRouter Decisions API with a pinned model, storing a snapshot of each rating for audit.
+                </li>
+                <li>
+                  Set up observability with CloudWatch Logs, metric filters, alarms, Logs Insights saved queries and Container Insights.
                 </li>
               </ul>
-            </div>
-          </article>
-
-          <article class="role-item rv">
-            <div class="when">01 Sep 2022 –<br />30 Nov 2024</div>
-            <div>
+              <div class="meta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2zM16 3v4M8 3v4M4 11h16M7 14h.013M10.01 14h.005M13.01 14h.005M16.015 14h.005M13.015 17h.005M7.01 17h.005M10.01 17h.005" /></svg><time>01 Dec 2024 – Present</time></div>
+          </div>
+          <div class="item">
               <h4>Senior Software Engineer</h4>
               <ul>
                 <li>
-                  Developed and extended backend capabilities for an enterprise
-                  customer lifecycle and business operations platform.
+                  Built invoice payments on Stripe behind a PaymentProvider interface: Hosted Invoice Page, idempotent payment recording, voids, refunds and credit notes, billing details collected at pay time, and signed webhooks.
                 </li>
                 <li>
-                  Implemented end-to-end CRM workflows: lead creation,
-                  assignment and qualification, pipeline transitions, contacts,
-                  activities, follow-ups, reporting and pre-sales handoffs.
+                  Scheduled business jobs with EventBridge rules and API destinations (API-key auth): Stripe outbox and webhooks every minute, nightly invoice reconciliation, renewal reminders, hourly workflow overdue checks and folder provisioning.
                 </li>
                 <li>
-                  Built FastAPI business APIs and PostgreSQL-backed
-                  data-processing workflows supporting customer onboarding,
-                  compliance, document management and operational processes.
+                  Integrated the WhatsApp Cloud API for outbound messages and templates, signature-verified inbound and delivery-status webhooks, appsecret_proof, consent tracking and phone-number matching.
                 </li>
                 <li>
-                  Implemented validation, transactional data operations,
-                  business rules and integrations across interconnected modules.
+                  Implemented sign-in for staff, customers and partners on Amazon Cognito user pools: JWT validation, admin invites, MFA and a backend forgot-password flow.
                 </li>
                 <li>
-                  Strengthened backend reliability through access-control
-                  enforcement, audit trails, concurrency control (If-Match
-                  versioning and row-level locking) and structured error
-                  management.
+                  Managed third-party secrets in Terraform and Secrets Manager, injected into ECS tasks with least-privilege task roles; moved Redis from Redis Cloud to an ECS sidecar for rate limits, short-lived tokens and caching.
                 </li>
                 <li>
-                  Partnered with stakeholders to convert complex business
-                  requirements into scalable application functionality.
+                  Connected Microsoft SharePoint through Microsoft Graph with MSAL app-only auth to provision a folder tree per customer.
+                </li>
+                <li>
+                  Set up GitHub Actions deploys to sandbox and UAT through GitHub OIDC to IAM, with no stored AWS keys; the pipeline verifies rollout, running image and ALB health.
+                </li>
+                <li>
+                  Implemented CRM workflows (lead assignment and qualification, pipeline transitions, follow-ups, pre-sales handoffs) with access-control enforcement, audit trails and concurrency control (If-Match versioning and row-level locking).
                 </li>
               </ul>
-            </div>
-          </article>
-
-          <article class="role-item rv">
-            <div class="when">01 Feb 2022 –<br />31 Aug 2022</div>
-            <div>
+              <div class="meta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2zM16 3v4M8 3v4M4 11h16M7 14h.013M10.01 14h.005M13.01 14h.005M16.015 14h.005M13.015 17h.005M7.01 17h.005M10.01 17h.005" /></svg><time>01 Sep 2022 – 30 Nov 2024</time></div>
+          </div>
+          <div class="item">
               <h4>Software Engineer</h4>
               <ul>
                 <li>
-                  Built enterprise application modules supporting customer
-                  acquisition and business operations.
+                  Built customer document storage on Amazon S3 (encrypted, versioned, public access blocked, lifecycle rules, CORS) for form uploads, passport images and generated documents.
                 </li>
                 <li>
-                  Implemented backend functionality for customer and lead
-                  management, business records, workflow transitions and
-                  operational processes.
+                  Implemented passport reading with Amazon Textract (AnalyzeID and OCR) to pre-fill registration forms, with MRZ, expiry and nationality checks.
                 </li>
                 <li>
-                  Developed and maintained application interfaces for data
-                  creation, retrieval, validation and updates.
+                  Added DOCX-to-PDF conversion for legal and operations documents with a headless LibreOffice worker on ECS.
                 </li>
                 <li>
-                  Integrated related business workflows and maintained data
-                  consistency across application modules.
+                  Contributed to React and TypeScript user interfaces, integrating them with backend APIs for customer and lead management workflows.
                 </li>
                 <li>
-                  Contributed to React and TypeScript user interfaces,
-                  integrating them with backend APIs for customer and lead
-                  management workflows.
-                </li>
-                <li>
-                  Debugged production issues and delivered feature enhancements
-                  to existing application functionality.
+                  Debugged production issues and delivered feature enhancements to existing application functionality.
                 </li>
               </ul>
-            </div>
-          </article>
-
-          <article class="role-item rv">
-            <div class="when">12 Apr 2021 –<br />30 Jan 2022</div>
-            <div>
+              <div class="meta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2zM16 3v4M8 3v4M4 11h16M7 14h.013M10.01 14h.005M13.01 14h.005M16.015 14h.005M13.015 17h.005M7.01 17h.005M10.01 17h.005" /></svg><time>01 Feb 2022 – 31 Aug 2022</time></div>
+          </div>
+          <div class="item">
               <h4>Software Engineer Trainee</h4>
               <ul>
                 <li>
-                  Contributed to foundational application development for
-                  business process digitisation.
+                  Implemented transactional email with Amazon SES v2: invites, registration and compliance notifications, invoices and password resets.
                 </li>
                 <li>
-                  Implemented core business workflows handling customer
-                  information, records and operational data.
+                  Generated legal and operations documents as DOCX from Jinja2, docxtpl and python-docx templates, and built Excel import and export with openpyxl.
                 </li>
                 <li>
-                  Supported data validation, data processing, feature
-                  development and issue resolution.
+                  Added a server-side IP geolocation signal (iplocate.io) to pre-sales email verification, with a 3-second timeout so it never blocks verification.
                 </li>
                 <li>
-                  Built a working understanding of business requirements,
-                  application workflows and software development practices
-                  through hands-on delivery.
+                  Supported data validation, feature development and issue resolution across business workflows.
                 </li>
               </ul>
-            </div>
-          </article>
-        </section>
+              <div class="meta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2zM16 3v4M8 3v4M4 11h16M7 14h.013M10.01 14h.005M13.01 14h.005M16.015 14h.005M13.015 17h.005M7.01 17h.005M10.01 17h.005" /></svg><time>12 Apr 2021 – 30 Jan 2022</time></div>
+          </div>
 
-        <section id="projects" class="rv">
-          <p class="kicker">Projects</p>
-          <h2>Key projects</h2>
-          <article class="role-item">
-            <div class="when">B4b Technologies<br />Pvt Ltd</div>
-            <div>
+        <h2 id="project">Key project</h2>
+          <div class="item">
               <h4>Enterprise Client-Lifecycle &amp; Compliance Platform</h4>
               <ul>
                 <li>
-                  Modular FastAPI monolith exposing 620+ versioned REST
-                  operations across CRM, customer onboarding, KYC/AML
-                  compliance, operations, invoicing and credit.
+                  Modular FastAPI monolith with 600+ REST endpoints across CRM, customer onboarding, KYC/AML compliance, operations, invoicing and a partner portal, deployed as containers on ECS behind an ALB.
                 </li>
                 <li>
-                  Permission-based access control resolved in PostgreSQL, with
-                  record-level scope, segregation of duties, field masking and
-                  sensitive-read auditing; Cognito JWT authentication with
-                  Redis-backed token revocation.
+                  Permission-based access control resolved in PostgreSQL, with record-level scope, segregation of duties, field masking and sensitive-read auditing; Cognito JWT authentication with Redis-backed token revocation.
                 </li>
                 <li>
-                  Data integrity through optimistic concurrency (If-Match
-                  versions) with row-level locking, and idempotent,
-                  signature-verified Stripe and WhatsApp webhook processing.
-                </li>
-                <li>
-                  AI background verification that builds due-diligence reports
-                  from web evidence, with Pydantic-validated output, citation
-                  checks and fail-closed handling; Textract with structured LLM
-                  extraction for passport and document data.
-                </li>
-                <li>
-                  LangGraph agent whose tools are filtered by the caller&#39;s
-                  permissions, with read-only database access through MCP and
-                  proposal-only actions.
-                </li>
-                <li>
-                  Docker images deployed to AWS ECS behind an ALB,
-                  infrastructure in Terraform, released through GitHub Actions
-                  with OIDC.
+                  AI due-diligence reports on Amazon Bedrock with Pydantic-validated output, citation checks and fail-closed handling, plus a LangGraph agent whose MCP tools are filtered by the caller&#39;s permissions, with read-only data access and proposal-only actions.
                 </li>
               </ul>
               <div class="stack">
-                <span>Python</span><span>FastAPI</span><span>PostgreSQL</span
-                ><span>Redis</span><span>SQLAlchemy</span><span>LangGraph</span
-                ><span>Amazon Bedrock</span><span>AWS ECS</span><span>RDS</span
-                ><span>Cognito</span><span>S3</span><span>Terraform</span>
+                <span>Python</span><span>FastAPI</span><span>PostgreSQL</span><span>Redis</span><span>LangGraph</span><span>Amazon Bedrock</span><span>AWS (ECS, RDS, S3, EventBridge, Step Functions, SQS, Lambda)</span><span>Terraform</span>
               </div>
-            </div>
-          </article>
-        </section>
+          </div>
 
-        <section id="skills" class="rv">
-          <p class="kicker">Skills</p>
-          <h2>Technical skills</h2>
-          <dl class="skills">
+        <h2 id="skills">Technical skills</h2>
+        <dl class="skills">
             <div>
               <dt>Programming Languages</dt>
               <dd><span>Python</span><span>TypeScript</span></dd>
             </div>
             <div>
               <dt>Backend Frameworks</dt>
-              <dd>
-                <span>FastAPI</span><span>Pydantic</span
-                ><span>SQLAlchemy (async)</span><span>Alembic</span>
-              </dd>
+              <dd><span>FastAPI</span><span>Pydantic</span><span>SQLAlchemy (async)</span><span>Alembic</span></dd>
             </div>
             <div>
               <dt>Frontend</dt>
@@ -1491,138 +1183,223 @@
             </div>
             <div>
               <dt>AI / Generative AI</dt>
-              <dd>
-                <span>LangChain</span><span>LangGraph</span
-                ><span>Amazon Bedrock</span><span>Amazon Textract</span
-                ><span>MCP</span>
-              </dd>
+              <dd><span>LangChain</span><span>LangGraph</span><span>Amazon Bedrock</span><span>Amazon Textract</span><span>MCP</span></dd>
             </div>
             <div>
-              <dt>Cloud and Infrastructure</dt>
-              <dd>
-                <span>AWS ECS</span><span>RDS</span><span>S3</span
-                ><span>Cognito</span><span>SES</span><span>Terraform</span>
-              </dd>
+              <dt>AWS Compute and Networking</dt>
+              <dd><span>ECS</span><span>ECR</span><span>ALB</span><span>ACM</span><span>VPC</span><span>IAM</span></dd>
             </div>
             <div>
-              <dt>Development Tools</dt>
-              <dd>
-                <span>Git</span><span>GitHub Actions</span><span>Docker</span
-                ><span>Postman</span><span>Jira</span>
-              </dd>
+              <dt>AWS Data and Events</dt>
+              <dd><span>RDS</span><span>S3</span><span>DynamoDB</span><span>SQS</span><span>Lambda</span><span>EventBridge</span><span>Step Functions</span><span>Secrets Manager</span><span>CloudWatch</span><span>SES</span><span>Cognito</span></dd>
+            </div>
+            <div>
+              <dt>Integrations</dt>
+              <dd><span>Stripe</span><span>WhatsApp Cloud API</span><span>Microsoft Graph (SharePoint)</span><span>MSAL</span><span>OpenRouter</span></dd>
+            </div>
+            <div>
+              <dt>Document Generation</dt>
+              <dd><span>Jinja2</span><span>docxtpl</span><span>python-docx</span><span>openpyxl</span><span>LibreOffice</span></dd>
+            </div>
+            <div>
+              <dt>Infrastructure and Tools</dt>
+              <dd><span>Terraform</span><span>Docker</span><span>GitHub Actions</span><span>Git</span><span>Postman</span><span>Jira</span></dd>
             </div>
           </dl>
-        </section>
 
-        <section id="education" class="rv">
-          <p class="kicker">Education</p>
-          <h2>Education</h2>
-          <div class="edu">
-            <div class="when">2017 – 2021</div>
-            <div>
-              <h3>B.Tech, Computer Science and Engineering</h3>
-              <p>
-                Brainware Group of Institutions (SDET), Maulana Abul Kalam Azad
-                University of Technology, West Bengal (MAKAUT)
-              </p>
+        <h2 id="education">Education</h2>
+        <div class="item">
+          <h4>B.Tech, Computer Science and Engineering</h4>
+          <p>
+            Brainware Group of Institutions (SDET), Maulana Abul Kalam Azad
+            University of Technology, West Bengal (MAKAUT)
+          </p>
+          <div class="meta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2zM16 3v4M8 3v4M4 11h16M7 14h.013M10.01 14h.005M13.01 14h.005M16.015 14h.005M13.015 17h.005M7.01 17h.005M10.01 17h.005" /></svg><time>2017 – 2021</time></div>
+        </div>
+
+        <h2 id="contact">Contact</h2>
+        <p>
+          Email
+          <a
+            class="js-mail"
+            href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=mr.db.cse@gmail.com"
+            target="_blank"
+            rel="noopener"
+            ><span aria-live="polite">mr.db.cse@gmail.com</span></a
+          >
+          or find me on
+          <a href="https://www.linkedin.com/in/mrdbcse" target="_blank" rel="noopener">LinkedIn</a>.
+        </p>
+      </article>
+
+      <aside class="reading-rail" aria-label="On this page">
+        <div class="rail-panel">
+          <button class="rail-title" type="button" title="Back to top">
+            Debjyoti Bandopadhyay
+          </button>
+          <nav>
+            <p class="rail-label">On this page</p>
+            <ol class="rail-list">
+              <li class="rail-marker" aria-hidden="true"></li>
+              <li><a class="rail-link" href="#competencies">Core competencies</a></li>
+              <li><a class="rail-link" href="#architecture">Architecture</a></li>
+              <li><a class="rail-link" href="#experience">Experience</a></li>
+              <li><a class="rail-link" href="#project">Key project</a></li>
+              <li><a class="rail-link" href="#skills">Technical skills</a></li>
+              <li><a class="rail-link" href="#education">Education</a></li>
+              <li><a class="rail-link" href="#contact">Contact</a></li>
+            </ol>
+          </nav>
+          <div aria-hidden="true">
+            <div class="rail-progress">
+              <div class="rail-cells"></div>
+              <span class="rail-percent">0%</span>
             </div>
+            <p class="rail-left"></p>
           </div>
-        </section>
+        </div>
+      </aside>
+    </main>
 
-        <section id="contact" class="contact rv">
-          <p class="kicker">Contact</p>
-          <p class="big">Get in touch by email or on LinkedIn.</p>
-          <div class="cta">
-            <a
-              class="btn pri js-mail"
-              href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=mr.db.cse@gmail.com"
-              target="_blank"
-              rel="noopener"
-              ><span aria-live="polite">mr.db.cse@gmail.com</span></a
-            >
-            <a
-              class="btn"
-              href="https://www.linkedin.com/in/mrdbcse"
-              target="_blank"
-              rel="noopener"
-              >LinkedIn</a
-            >
-          </div>
-        </section>
-
-        <footer>© 2026 Debjyoti Bandopadhyay · Bengaluru, India</footer>
-      </main>
+    <div id="btt">
+      <button type="button" aria-label="Back to top" title="Back to top">
+        <span class="ring"></span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 5v14M18 11l-6-6M6 11l6-6" />
+        </svg>
+      </button>
     </div>
+
+    <footer class="app-layout">
+      <div class="ftr">
+        <nav aria-label="Footer">
+          <ul>
+            <li><a href="#experience">Experience</a></li>
+            <li><a href="#skills">Skills</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </nav>
+        <div class="find">
+          <a
+            class="js-mail"
+            href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=mr.db.cse@gmail.com"
+            target="_blank"
+            rel="noopener"
+            title="Email mr.db.cse@gmail.com"
+            aria-label="Email"
+            ><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M3 7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+              <path d="m3 7 9 6 9-6" /></svg
+          ></a>
+          <a
+            href="https://www.linkedin.com/in/mrdbcse"
+            target="_blank"
+            rel="noopener"
+            title="LinkedIn"
+            aria-label="LinkedIn"
+            ><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M8 11v5M8 8v.01M12 16v-5M16 16v-3a2 2 0 1 0-4 0" />
+              <path d="M3 7a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4v10a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4z" /></svg
+          ></a>
+        </div>
+      </div>
+    </footer>
 
     <script>
       {
         const root = document.documentElement;
 
-        // theme toggle (both buttons), remembered across visits
-        for (const b of document.querySelectorAll(".theme"))
-          b.addEventListener("click", () => {
-            const dark = root.dataset.theme
-              ? root.dataset.theme === "dark"
-              : matchMedia("(prefers-color-scheme: dark)").matches;
-            root.dataset.theme = dark ? "light" : "dark";
-            try {
-              localStorage.setItem("theme", root.dataset.theme);
-            } catch (e) {}
-          });
+        // theme toggle: light or dark, remembered across visits
+        const themeBtn = document.getElementById("theme-btn");
+        const themeMeta = document.querySelector('meta[name="theme-color"]');
+        const syncTheme = () => {
+          const dark = root.dataset.theme === "dark";
+          themeBtn.setAttribute("aria-label", dark ? "Switch to light theme" : "Switch to dark theme");
+          themeMeta.content = getComputedStyle(document.body).backgroundColor;
+        };
+        themeBtn.addEventListener("click", () => {
+          root.dataset.theme = root.dataset.theme === "dark" ? "light" : "dark";
+          try {
+            localStorage.setItem("theme", root.dataset.theme);
+          } catch (e) {}
+          syncTheme();
+        });
+        syncTheme();
+
+        // mobile menu
+        const menuBtn = document.getElementById("menu-btn");
+        const menu = document.getElementById("menu-items");
+        menuBtn.addEventListener("click", () => {
+          const open = menu.classList.toggle("open");
+          menuBtn.setAttribute("aria-expanded", String(open));
+          menuBtn.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+        });
+        menu.addEventListener("click", (e) => {
+          if (e.target.closest("a")) menu.classList.remove("open");
+        });
 
         // email links open Gmail compose and also copy the address, for visitors who don't use Gmail
         for (const a of document.querySelectorAll(".js-mail"))
           a.addEventListener("click", () => {
             const addr = new URL(a.href).searchParams.get("to");
-            const label = a.firstElementChild;
-            const prev = label.textContent;
-            navigator.clipboard?.writeText(addr).then(
-              () => {
-                label.textContent = `Copied ${addr}`;
-                setTimeout(() => (label.textContent = prev), 2200);
-              },
-              () => {},
-            );
+            const label = a.querySelector("span[aria-live]");
+            navigator.clipboard?.writeText(addr).then(() => {
+              if (!label) return;
+              const prev = label.textContent;
+              label.textContent = `Copied ${addr}`;
+              setTimeout(() => (label.textContent = prev), 2200);
+            }, () => {});
           });
 
-        // reveal on scroll and section highlighting in the nav
-        const reveal = !matchMedia("(prefers-reduced-motion: reduce)").matches;
-        if ("IntersectionObserver" in window) {
-          if (reveal) {
-            const io = new IntersectionObserver(
-              (es) =>
-                es.forEach((e) => {
-                  if (e.isIntersecting) {
-                    e.target.classList.add("in");
-                    io.unobserve(e.target);
-                  }
-                }),
-              { rootMargin: "0px 0px -8% 0px" },
-            );
-            document.querySelectorAll(".rv").forEach((el) => io.observe(el));
-          }
-          const links = [...document.querySelectorAll(".side nav a")];
-          const spy = new IntersectionObserver(
-            (es) =>
-              es.forEach((e) => {
-                if (!e.isIntersecting) return;
-                links.forEach((l) =>
-                  l.setAttribute(
-                    "aria-current",
-                    l.hash === "#" + e.target.id ? "true" : "false",
-                  ),
-                );
-              }),
-            { rootMargin: "-35% 0px -60% 0px" },
+        // reading progress: rail cells, percent, minutes left, back-to-top ring
+        const article = document.getElementById("article");
+        const rail = document.querySelector(".reading-rail");
+        const cells = rail.querySelector(".rail-cells");
+        for (let i = 0; i < 20; i++) cells.append(document.createElement("span"));
+        const pct = rail.querySelector(".rail-percent");
+        const left = rail.querySelector(".rail-left");
+        const minutes = Math.max(1, Math.round(article.innerText.split(/\s+/).length / 200));
+        const btt = document.getElementById("btt");
+        const ring = btt.querySelector(".ring");
+        const hero = document.querySelector(".hero");
+        const toTop = () => scrollTo({ top: 0 });
+        btt.querySelector("button").addEventListener("click", toTop);
+        rail.querySelector(".rail-title").addEventListener("click", toTop);
+
+        // which section is being read: nav wavy underline, rail link and marker
+        const sections = [...article.querySelectorAll("h2[id]")];
+        const railLinks = [...rail.querySelectorAll(".rail-link")];
+        const navLinks = [...document.querySelectorAll(".menu a")];
+        const marker = rail.querySelector(".rail-marker");
+
+        const update = () => {
+          const max = document.documentElement.scrollHeight - innerHeight;
+          const p = max > 0 ? Math.min(1, Math.max(0, scrollY / max)) : 1;
+          [...cells.children].forEach((c, i) =>
+            c.style.setProperty("--fill", Math.min(100, Math.max(0, (p * 20 - i) * 100)) + "%"),
           );
-          document
-            .querySelectorAll("main section")
-            .forEach((sec) => spy.observe(sec));
-        }
-        if (!reveal || !("IntersectionObserver" in window))
-          document
-            .querySelectorAll(".rv")
-            .forEach((el) => el.classList.add("in"));
+          pct.textContent = Math.round(p * 100) + "%";
+          left.textContent = p >= 0.99 ? "✓ You reached the end" : Math.ceil(minutes * (1 - p)) + " min left";
+          ring.style.setProperty("--p", p * 100 + "%");
+          const past = hero.getBoundingClientRect().bottom < 0;
+          btt.toggleAttribute("data-show", past);
+          rail.toggleAttribute("data-show-title", past);
+
+          let current = null;
+          for (const s of sections) if (s.getBoundingClientRect().top < innerHeight * 0.35) current = s.id;
+          if (p >= 0.99) current = sections.at(-1).id;
+          railLinks.forEach((l) => l.toggleAttribute("data-active", l.hash === "#" + current));
+          navLinks.forEach((l) => l.classList.toggle("active-nav", l.hash === "#" + current));
+          const on = railLinks.find((l) => l.hash === "#" + current);
+          marker.toggleAttribute("data-on", !!on);
+          if (on) {
+            marker.style.setProperty("--marker-y", on.offsetTop + "px");
+            marker.style.setProperty("--marker-h", on.offsetHeight + "px");
+          }
+        };
+        addEventListener("scroll", update, { passive: true });
+        addEventListener("resize", update);
+        update();
       }
     </script>
   </body>
