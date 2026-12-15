@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <title>
-      Debjyoti Bandopadhyay — Tech Lead, Backend &amp; AI Engineering
+      Debjyoti Bandopadhyay — Tech Lead, Python Backend &amp; Generative AI
     </title>
     <link
       rel="icon"
@@ -12,7 +12,7 @@
     />
     <meta
       name="description"
-      content="Debjyoti Bandopadhyay is a Tech Lead in Bengaluru with 5+ years of backend engineering experience, building enterprise platforms for customer lifecycle, compliance and business operations, and AI-powered workflows."
+      content="Debjyoti Bandopadhyay is a Tech Lead in Bengaluru with 5+ years of Python backend experience, building FastAPI and PostgreSQL services and Generative AI features with Amazon Bedrock, LangChain and LangGraph."
     />
     <meta
       name="claude:search"
@@ -23,11 +23,11 @@
     <meta property="og:url" content="https://mrdbcse.github.io/" />
     <meta
       property="og:title"
-      content="Debjyoti Bandopadhyay — Tech Lead, Backend &amp; AI Engineering"
+      content="Debjyoti Bandopadhyay — Tech Lead, Python Backend &amp; Generative AI"
     />
     <meta
       property="og:description"
-      content="Debjyoti Bandopadhyay is a Tech Lead in Bengaluru with 5+ years of backend engineering experience, building enterprise platforms for customer lifecycle, compliance and business operations, and AI-powered workflows."
+      content="Debjyoti Bandopadhyay is a Tech Lead in Bengaluru with 5+ years of Python backend experience, building FastAPI and PostgreSQL services and Generative AI features with Amazon Bedrock, LangChain and LangGraph."
     />
     <meta property="og:image" content="https://mrdbcse.github.io/og.png" />
     <meta property="og:image:width" content="1200" />
@@ -62,16 +62,16 @@
         },
         "sameAs": ["https://www.linkedin.com/in/mrdbcse"],
         "knowsAbout": [
-          "Backend architecture",
-          "API design",
-          "Enterprise CRM",
-          "KYC/AML compliance",
           "Python",
           "FastAPI",
           "PostgreSQL",
+          "SQLAlchemy",
+          "Generative AI",
+          "LangChain",
           "LangGraph",
           "Amazon Bedrock",
-          "Terraform",
+          "Document intelligence",
+          "Amazon Textract",
           "AWS"
         ]
       }
@@ -905,7 +905,7 @@
           <span>Tech Lead · B4b Technologies · Bengaluru, India</span>
         </div>
         <p class="lead">
-            Backend-focused software engineer with 5+ years of progressive experience building enterprise applications, currently leading backend engineering as Tech Lead for a platform spanning customer lifecycle management, compliance and business operations, running on AWS (ECS, RDS, Bedrock, EventBridge) with Terraform. Experienced in CRM and onboarding workflows, KYC/AML and document processing, and permission-aware API design with a strong focus on data integrity, auditability and reliable integrations. Leads delivery of AI-powered capabilities, including background verification, due-diligence reporting, document intelligence and agent-assisted business workflows.
+            Python backend and Generative AI engineer with 5+ years of experience building enterprise applications for customer onboarding, KYC/AML compliance and business operations, currently working as Tech Lead. Builds REST APIs with FastAPI on PostgreSQL (async SQLAlchemy, Alembic) and LLM features on Amazon Bedrock with LangChain and LangGraph: document intelligence with Amazon Textract and structured LLM extraction, AI due-diligence reports grounded in cited evidence, and a tool-using agent limited to the caller&#39;s data access. Works with AWS services including S3, RDS, ECS, Lambda, SQS, EventBridge and Cognito, with a focus on validated LLM output, auditability and careful handling of personal data.
           </p>
         <div class="find">
           <span>Find me on:</span>
@@ -936,18 +936,18 @@
       <article id="article" class="app-prose">
         <h2 id="competencies">Core competencies</h2>
         <ul class="comp">
-            <li>Backend Architecture</li>
-            <li>API Design</li>
-            <li>Enterprise CRM</li>
-            <li>Customer Onboarding</li>
-            <li>KYC/AML Compliance</li>
+            <li>Python Backend Development</li>
+            <li>REST API Design (FastAPI)</li>
+            <li>PostgreSQL &amp; SQLAlchemy</li>
+            <li>Generative AI Applications</li>
+            <li>LLM Orchestration (LangChain, LangGraph)</li>
             <li>Document Intelligence</li>
-            <li>Workflow Automation</li>
+            <li>Prompt Engineering &amp; Structured Output</li>
+            <li>Retrieval &amp; Grounding</li>
+            <li>AI Safety &amp; PII Handling</li>
+            <li>AWS Services</li>
             <li>Access Control &amp; Auditability</li>
-            <li>AI Integrations</li>
-            <li>AWS &amp; Terraform</li>
-            <li>Event-Driven Integrations</li>
-            <li>Code Review &amp; Technical Leadership</li>
+            <li>Code Review</li>
           </ul>
 
         <h2 id="architecture">Architecture</h2>
@@ -956,7 +956,7 @@
             <svg
               viewBox="0 0 720 360"
               role="img"
-              aria-label="Architecture: staff, customers and partners reach a FastAPI modular monolith on ECS through ALB, ACM and Cognito. The core connects to AI (Bedrock, LangGraph agent with MCP, Textract, OpenRouter), data (RDS PostgreSQL, S3, DynamoDB, Secrets Manager), events (EventBridge, Step Functions, SQS with a dead-letter queue to Lambda, EventBridge Scheduler) and integrations (Stripe, WhatsApp Cloud API, SharePoint via Microsoft Graph, SES). Delivered with Terraform, ECR, GitHub Actions OIDC and CloudWatch."
+              aria-label="Architecture: staff, customers and partners reach a FastAPI modular monolith on ECS through ALB, ACM and Cognito. The core connects to AI (Bedrock with LangChain, a LangGraph agent with MCP, Textract with LLM extraction, BM25 page retrieval), data (RDS PostgreSQL with SQLAlchemy, S3, DynamoDB, Redis), events (EventBridge rules, SQS with a dead-letter queue, Lambda, EventBridge Scheduler) and integrations (Stripe, WhatsApp Cloud API, SharePoint via Microsoft Graph, SES). Shipped as Docker images through GitHub Actions, with logs in CloudWatch."
             >
               <defs>
                 <marker id="arr" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto">
@@ -974,7 +974,7 @@
 
                 <rect class="f-core" x="2" y="80" width="716" height="70" rx="2" />
                 <text class="f-big" x="18" y="109">FastAPI modular monolith on ECS</text>
-                <text class="f-i" x="18" y="132">600+ REST endpoints · Redis sidecar · permission-based access · If-Match versioning with row locks</text>
+                <text class="f-i" x="18" y="132">Async SQLAlchemy on PostgreSQL · permission-based access · audit trails · If-Match versioning with row locks</text>
 
                 <line class="f-line" x1="90" y1="150" x2="90" y2="185" />
                 <line class="f-line" x1="270" y1="150" x2="270" y2="185" />
@@ -984,22 +984,22 @@
                 <rect class="f-box" x="2" y="188" width="170" height="118" rx="2" />
                 <text class="f-t" x="14" y="210">AI</text>
                 <text class="f-s" x="14" y="232">Bedrock (Claude)</text>
-                <text class="f-s" x="14" y="252">LangGraph agent, MCP</text>
-                <text class="f-s" x="14" y="272">Textract AnalyzeID</text>
-                <text class="f-s" x="14" y="292">OpenRouter risk rating</text>
+                <text class="f-s" x="14" y="252">LangChain, LangGraph</text>
+                <text class="f-s" x="14" y="272">Textract, MCP tools</text>
+                <text class="f-s" x="14" y="292">LLM extraction, BM25</text>
 
                 <rect class="f-box" x="184" y="188" width="170" height="118" rx="2" />
                 <text class="f-t" x="196" y="210">Data</text>
                 <text class="f-s" x="196" y="232">RDS PostgreSQL</text>
                 <text class="f-s" x="196" y="252">S3</text>
                 <text class="f-s" x="196" y="272">DynamoDB ledger</text>
-                <text class="f-s" x="196" y="292">Secrets Manager</text>
+                <text class="f-s" x="196" y="292">Redis</text>
 
                 <rect class="f-box" x="366" y="188" width="170" height="118" rx="2" />
                 <text class="f-t" x="378" y="210">Events</text>
                 <text class="f-s" x="378" y="232">EventBridge rules</text>
-                <text class="f-s" x="378" y="252">Step Functions</text>
-                <text class="f-s" x="378" y="272">SQS with DLQ, Lambda</text>
+                <text class="f-s" x="378" y="252">SQS with DLQ</text>
+                <text class="f-s" x="378" y="272">Lambda</text>
                 <text class="f-s" x="378" y="292">EventBridge Scheduler</text>
 
                 <rect class="f-box" x="548" y="188" width="170" height="118" rx="2" />
@@ -1010,24 +1010,24 @@
                 <text class="f-s" x="560" y="292">SES v2</text>
 
                 <rect class="f-dash" x="2" y="322" width="716" height="34" rx="2" />
-                <text class="f-i" x="360" y="344" text-anchor="middle">Delivered with Terraform, ECR, GitHub Actions (OIDC) and CloudWatch</text>
+                <text class="f-i" x="360" y="344" text-anchor="middle">Shipped as Docker images through GitHub Actions · logs in CloudWatch</text>
               </g>
             </svg>
             <dl class="fig-m">
               <dt>Clients</dt>
               <dd>Staff, customers and partners, through ALB, ACM and Cognito</dd>
               <dt>Core</dt>
-              <dd>FastAPI modular monolith on ECS: 600+ REST endpoints, Redis sidecar, permission-based access, If-Match versioning with row locks</dd>
+              <dd>FastAPI modular monolith on ECS: async SQLAlchemy on PostgreSQL, permission-based access, audit trails, If-Match versioning with row locks</dd>
               <dt>AI</dt>
-              <dd>Bedrock (Claude), LangGraph agent with MCP, Textract AnalyzeID, OpenRouter risk rating</dd>
+              <dd>Bedrock (Claude) via LangChain, LangGraph agent with MCP tools, Textract with structured LLM extraction, BM25 page retrieval</dd>
               <dt>Data</dt>
-              <dd>RDS PostgreSQL, S3, DynamoDB ledger, Secrets Manager</dd>
+              <dd>RDS PostgreSQL, S3, DynamoDB ledger, Redis</dd>
               <dt>Events</dt>
-              <dd>EventBridge rules, Step Functions, SQS with DLQ to Lambda, EventBridge Scheduler</dd>
+              <dd>EventBridge rules, SQS with DLQ, Lambda, EventBridge Scheduler</dd>
               <dt>Integrations</dt>
               <dd>Stripe, WhatsApp Cloud API, SharePoint (Graph), SES v2</dd>
               <dt>Delivery</dt>
-              <dd>Terraform, ECR, GitHub Actions (OIDC), CloudWatch</dd>
+              <dd>Docker, GitHub Actions, CloudWatch</dd>
             </dl>
           </div>
           <figcaption>
@@ -1048,28 +1048,28 @@
               <h4>Tech Lead</h4>
               <ul>
                 <li>
-                  Lead backend architecture and code reviews for an enterprise platform of 600+ REST endpoints covering compliance, KYC, CRM, invoicing, operations and a partner portal, running as containers on AWS ECS (EC2 capacity provider, Auto Scaling Group) with ECR, ALB and ACM.
+                  Build FastAPI services for the compliance, KYC and CRM modules of an enterprise platform on PostgreSQL with async SQLAlchemy and Alembic migrations, and review backend and AI pull requests.
                 </li>
                 <li>
-                  Built repeatable environments in Terraform with S3 remote state (VPC, subnets, NAT Gateway, security groups, IAM), with RDS PostgreSQL in private subnets and the master password rotated every 7 days through Secrets Manager.
+                  Built AI due-diligence and background-verification reports on Amazon Bedrock (Claude via LangChain): PEP and adverse-media screening and profile summaries, with Pydantic-validated structured output, evidence-ID citation checks and fail-closed handling when output does not validate.
                 </li>
                 <li>
-                  Automated recovery from password rotation: EventBridge (RotationSucceeded) starts a Step Functions SDK integration, with no Lambda, that redeploys the ECS service so new database connections stop failing.
+                  Built document intelligence for KYC documents, combining Amazon Textract with structured LLM extraction to turn passports and other uploads into validated fields.
                 </li>
                 <li>
-                  Designed an event-driven, idempotent S3-to-SharePoint document sync: S3 events to EventBridge to SQS (with a dead-letter queue) to Lambda, a DynamoDB ledger, EventBridge Scheduler retries and CloudWatch alarms.
+                  Added a BM25 page index over extracted document text so LLM prompts receive the relevant pages of a document.
                 </li>
                 <li>
-                  Lead AI due diligence on Amazon Bedrock (Claude via LangChain): PEP and adverse-media screening, profile summaries and case screenings, with live web research through the TinyFish hosted MCP server under a tool allow-list and its output treated as untrusted.
+                  Built an internal LangGraph ReAct agent whose MCP tools (read-only PostgreSQL, SharePoint, web search) are filtered by the caller&#39;s permissions, with read-only data access and proposal-only actions.
                 </li>
                 <li>
-                  Built an internal LangGraph agent that queries data and documents only within the caller&#39;s access scope, through MCP servers for read-only PostgreSQL and SharePoint.
+                  Reduced prompt-injection risk by treating web and document content as untrusted and limiting agent tools to an allow-list; personal data stays behind field masking and audited reads.
                 </li>
                 <li>
-                  Added customer risk scoring through the OpenRouter Decisions API with a pinned model, storing a snapshot of each rating for audit.
+                  Built an idempotent S3-to-SharePoint document sync with EventBridge, SQS (with a dead-letter queue), Lambda and a DynamoDB ledger.
                 </li>
                 <li>
-                  Set up observability with CloudWatch Logs, metric filters, alarms, Logs Insights saved queries and Container Insights.
+                  Added customer risk scoring through the OpenRouter API with a pinned model, storing a snapshot of each rating for audit.
                 </li>
               </ul>
               <div class="meta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2zM16 3v4M8 3v4M4 11h16M7 14h.013M10.01 14h.005M13.01 14h.005M16.015 14h.005M13.015 17h.005M7.01 17h.005M10.01 17h.005" /></svg><time>01 Dec 2024 – Present</time></div>
@@ -1078,28 +1078,25 @@
               <h4>Senior Software Engineer</h4>
               <ul>
                 <li>
-                  Built invoice payments on Stripe behind a PaymentProvider interface: Hosted Invoice Page, idempotent payment recording, voids, refunds and credit notes, billing details collected at pay time, and signed webhooks.
+                  Implemented CRM workflows in FastAPI (lead assignment and qualification, pipeline transitions, follow-ups, pre-sales handoffs) with audit trails and concurrency control through If-Match versioning and row-level locking.
                 </li>
                 <li>
-                  Scheduled business jobs with EventBridge rules and API destinations (API-key auth): Stripe outbox and webhooks every minute, nightly invoice reconciliation, renewal reminders, hourly workflow overdue checks and folder provisioning.
+                  Implemented permission-based access control resolved in PostgreSQL, with record-level scope, segregation of duties and field masking.
                 </li>
                 <li>
-                  Integrated the WhatsApp Cloud API for outbound messages and templates, signature-verified inbound and delivery-status webhooks, appsecret_proof, consent tracking and phone-number matching.
+                  Built invoice payments on Stripe: Hosted Invoice Page, idempotent payment recording, voids, refunds, credit notes and signed webhooks.
                 </li>
                 <li>
-                  Implemented sign-in for staff, customers and partners on Amazon Cognito user pools: JWT validation, admin invites, MFA and a backend forgot-password flow.
+                  Integrated the WhatsApp Cloud API for outbound messages and templates, with signature-verified inbound and delivery-status webhooks and consent tracking.
                 </li>
                 <li>
-                  Managed third-party secrets in Terraform and Secrets Manager, injected into ECS tasks with least-privilege task roles; moved Redis from Redis Cloud to an ECS sidecar for rate limits, short-lived tokens and caching.
+                  Implemented sign-in for staff, customers and partners on Amazon Cognito: JWT validation, admin invites, MFA and a forgot-password flow.
                 </li>
                 <li>
-                  Connected Microsoft SharePoint through Microsoft Graph with MSAL app-only auth to provision a folder tree per customer.
+                  Scheduled background jobs (invoice reconciliation, renewal reminders, overdue checks) as EventBridge rules that call API endpoints.
                 </li>
                 <li>
-                  Set up GitHub Actions deploys to sandbox and UAT through GitHub OIDC to IAM, with no stored AWS keys; the pipeline verifies rollout, running image and ALB health.
-                </li>
-                <li>
-                  Implemented CRM workflows (lead assignment and qualification, pipeline transitions, follow-ups, pre-sales handoffs) with access-control enforcement, audit trails and concurrency control (If-Match versioning and row-level locking).
+                  Connected Microsoft SharePoint through Microsoft Graph to provision a folder tree per customer.
                 </li>
               </ul>
               <div class="meta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2zM16 3v4M8 3v4M4 11h16M7 14h.013M10.01 14h.005M13.01 14h.005M16.015 14h.005M13.015 17h.005M7.01 17h.005M10.01 17h.005" /></svg><time>01 Sep 2022 – 30 Nov 2024</time></div>
@@ -1108,16 +1105,16 @@
               <h4>Software Engineer</h4>
               <ul>
                 <li>
-                  Built customer document storage on Amazon S3 (encrypted, versioned, public access blocked, lifecycle rules, CORS) for form uploads, passport images and generated documents.
-                </li>
-                <li>
                   Implemented passport reading with Amazon Textract (AnalyzeID and OCR) to pre-fill registration forms, with MRZ, expiry and nationality checks.
                 </li>
                 <li>
-                  Added DOCX-to-PDF conversion for legal and operations documents with a headless LibreOffice worker on ECS.
+                  Built customer document storage on Amazon S3 (encrypted, versioned, private) for form uploads, passport images and generated documents.
                 </li>
                 <li>
-                  Contributed to React and TypeScript user interfaces, integrating them with backend APIs for customer and lead management workflows.
+                  Added DOCX-to-PDF conversion for legal and operations documents with a headless LibreOffice worker.
+                </li>
+                <li>
+                  Built FastAPI endpoints for customer and lead management and contributed to the React and TypeScript screens that use them.
                 </li>
                 <li>
                   Debugged production issues and delivered feature enhancements to existing application functionality.
@@ -1135,7 +1132,7 @@
                   Generated legal and operations documents as DOCX from Jinja2, docxtpl and python-docx templates, and built Excel import and export with openpyxl.
                 </li>
                 <li>
-                  Added a server-side IP geolocation signal (iplocate.io) to pre-sales email verification, with a 3-second timeout so it never blocks verification.
+                  Added a server-side IP geolocation signal to pre-sales email verification, with a 3-second timeout so it never blocks verification.
                 </li>
                 <li>
                   Supported data validation, feature development and issue resolution across business workflows.
@@ -1149,17 +1146,20 @@
               <h4>Enterprise Client-Lifecycle &amp; Compliance Platform</h4>
               <ul>
                 <li>
-                  Modular FastAPI monolith with 600+ REST endpoints across CRM, customer onboarding, KYC/AML compliance, operations, invoicing and a partner portal, deployed as containers on ECS behind an ALB.
+                  Modular FastAPI application covering CRM, customer onboarding, KYC/AML compliance, operations, invoicing and a partner portal, on PostgreSQL with async SQLAlchemy and Alembic, shipped as Docker containers on Amazon ECS.
                 </li>
                 <li>
-                  Permission-based access control resolved in PostgreSQL, with record-level scope, segregation of duties, field masking and sensitive-read auditing; Cognito JWT authentication with Redis-backed token revocation.
+                  Document intelligence: Textract OCR and ID analysis, structured LLM extraction into validated fields, and BM25 page retrieval to give LLM prompts the relevant source pages.
                 </li>
                 <li>
-                  AI due-diligence reports on Amazon Bedrock with Pydantic-validated output, citation checks and fail-closed handling, plus a LangGraph agent whose MCP tools are filtered by the caller&#39;s permissions, with read-only data access and proposal-only actions.
+                  AI due-diligence reports on Amazon Bedrock with Pydantic-validated output, citation checks and fail-closed handling, plus a LangGraph agent whose MCP tools are filtered by the caller&#39;s permissions.
+                </li>
+                <li>
+                  Permission-based access control in PostgreSQL with record-level scope, segregation of duties, field masking and audited sensitive reads; Cognito JWT authentication.
                 </li>
               </ul>
               <div class="stack">
-                <span>Python</span><span>FastAPI</span><span>PostgreSQL</span><span>Redis</span><span>LangGraph</span><span>Amazon Bedrock</span><span>AWS (ECS, RDS, S3, EventBridge, Step Functions, SQS, Lambda)</span><span>Terraform</span>
+                <span>Python</span><span>FastAPI</span><span>PostgreSQL</span><span>SQLAlchemy</span><span>Amazon Bedrock</span><span>LangChain</span><span>LangGraph</span><span>Amazon Textract</span><span>AWS (S3, RDS, ECS, Lambda, SQS, EventBridge, Cognito)</span><span>Docker</span>
               </div>
           </div>
 
@@ -1167,43 +1167,35 @@
         <dl class="skills">
             <div>
               <dt>Programming Languages</dt>
-              <dd><span>Python</span><span>TypeScript</span></dd>
+              <dd><span>Python</span><span>SQL</span><span>TypeScript</span></dd>
             </div>
             <div>
-              <dt>Backend Frameworks</dt>
-              <dd><span>FastAPI</span><span>Pydantic</span><span>SQLAlchemy (async)</span><span>Alembic</span></dd>
-            </div>
-            <div>
-              <dt>Frontend</dt>
-              <dd><span>React</span></dd>
+              <dt>Backend</dt>
+              <dd><span>FastAPI</span><span>Pydantic</span><span>SQLAlchemy (async)</span><span>Alembic</span><span>REST APIs</span></dd>
             </div>
             <div>
               <dt>Databases</dt>
-              <dd><span>PostgreSQL</span><span>Redis</span></dd>
+              <dd><span>PostgreSQL</span><span>Redis</span><span>DynamoDB</span></dd>
             </div>
             <div>
-              <dt>AI / Generative AI</dt>
-              <dd><span>LangChain</span><span>LangGraph</span><span>Amazon Bedrock</span><span>Amazon Textract</span><span>MCP</span></dd>
+              <dt>Generative AI</dt>
+              <dd><span>Amazon Bedrock (Claude)</span><span>LangChain</span><span>LangGraph</span><span>MCP</span><span>prompt engineering</span><span>structured output</span><span>BM25 retrieval</span></dd>
             </div>
             <div>
-              <dt>AWS Compute and Networking</dt>
-              <dd><span>ECS</span><span>ECR</span><span>ALB</span><span>ACM</span><span>VPC</span><span>IAM</span></dd>
+              <dt>Document Intelligence</dt>
+              <dd><span>Amazon Textract (AnalyzeID, OCR)</span><span>LLM field extraction</span><span>Jinja2</span><span>docxtpl</span><span>python-docx</span><span>openpyxl</span></dd>
             </div>
             <div>
-              <dt>AWS Data and Events</dt>
-              <dd><span>RDS</span><span>S3</span><span>DynamoDB</span><span>SQS</span><span>Lambda</span><span>EventBridge</span><span>Step Functions</span><span>Secrets Manager</span><span>CloudWatch</span><span>SES</span><span>Cognito</span></dd>
+              <dt>AWS</dt>
+              <dd><span>S3</span><span>RDS</span><span>ECS</span><span>Lambda</span><span>SQS</span><span>EventBridge</span><span>Cognito</span><span>SES</span><span>Secrets Manager</span><span>CloudWatch</span></dd>
             </div>
             <div>
               <dt>Integrations</dt>
-              <dd><span>Stripe</span><span>WhatsApp Cloud API</span><span>Microsoft Graph (SharePoint)</span><span>MSAL</span><span>OpenRouter</span></dd>
+              <dd><span>Stripe</span><span>WhatsApp Cloud API</span><span>Microsoft Graph (SharePoint)</span><span>OpenRouter</span></dd>
             </div>
             <div>
-              <dt>Document Generation</dt>
-              <dd><span>Jinja2</span><span>docxtpl</span><span>python-docx</span><span>openpyxl</span><span>LibreOffice</span></dd>
-            </div>
-            <div>
-              <dt>Infrastructure and Tools</dt>
-              <dd><span>Terraform</span><span>Docker</span><span>GitHub Actions</span><span>Git</span><span>Postman</span><span>Jira</span></dd>
+              <dt>Tools</dt>
+              <dd><span>Docker</span><span>Git</span><span>GitHub Actions</span><span>Postman</span><span>Jira</span></dd>
             </div>
           </dl>
 
